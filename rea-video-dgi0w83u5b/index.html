@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide ReaVideoBreakdown · Cerega</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide ReaVideoBreakdown · Cerega">
+<meta property="og:description" content="Une vidéo, le prompt de chaque plan : ce que fait l'outil, l'installation dans ComfyUI, les réglages et un découpeur de prompts pour Seedance 2.5.">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDES/rea-video-dgi0w83u5b/og.jpg">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDES/rea-video-dgi0w83u5b/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDES/rea-video-dgi0w83u5b/og.jpg">
+<meta name="description" content="Le guide ReaVideoBreakdown de Cerega : l'outil gratuit qui donne le prompt de chaque plan d'une vidéo, dans ComfyUI.">
+<link rel="stylesheet" href="../_assets/fonts/cerega.css">
+<style>
+/* VOICE: Cerega, cash et concret, tutoiement
+   IDEA: la fiche labo de Cerega, blanc à points, encre noire, rouge signal
+   COLOUR and TYPE: blanc #fff, encre #0b0b0c, rouge #e3000f ; Big Shoulders Display, Geist, Geist Mono, Instrument Serif italique
+   LAYOUT: colonne 760px, widgets à 1080px, CTA Skool + WhatsApp répétés + barre fixe */
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b0c;--mute:#5f5f68;--line:#e9e7ea;--r:#e3000f;--r2:#ff3344;--rs:#fff0f1;--card:#fff;--dot:rgba(11,11,12,.09);--wa:#128c4a;--sh:rgba(120,0,10,.20)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.4px,transparent 1.9px);background-size:24px 24px;padding-bottom:84px}
+a{color:var(--r)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.bs{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:42px;height:42px;border-radius:50%;border:2px solid var(--r)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .fx{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--r);box-shadow:0 0 0 4px var(--rs);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(18px,4vw,44px) 0 104px}
+.kick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kick img{height:20px;width:auto}
+h1{margin:12px 0 0;line-height:.9}
+h1 .s1{display:block;font-size:clamp(36px,4.8vw,52px)}
+.mg{position:relative;display:inline-block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(96px,15vw,190px);line-height:.82;letter-spacing:-.005em;padding:6px 18px 12px 0;color:var(--ink);animation:rise .9s cubic-bezier(.2,.9,.25,1.15) both}
+.mg span{position:relative;z-index:2;background:linear-gradient(100deg,var(--ink) 0 38%,#5a5a62 46%,#fff 50%,#5a5a62 54%,var(--ink) 62% 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 6s ease-in-out 1.2s infinite}
+.mg:before{content:attr(data-t);position:absolute;left:7px;top:13px;z-index:1;color:transparent;-webkit-text-stroke:2.5px var(--r);animation:jit 4s steps(1) infinite}
+.mg:after{content:attr(data-t);position:absolute;left:0;top:6px;z-index:3;color:var(--r);clip-path:inset(0 0 100% 0);animation:glitch 4.5s steps(1) 1.5s infinite}
+@keyframes sweep{0%{background-position:100% 0}50%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.2em) skewX(-8deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes jit{0%{transform:translate(0,0)}22%{transform:translate(2px,-1px)}23%{transform:translate(-3px,2px)}24%{transform:translate(0,0)}70%{transform:translate(1px,1px)}71%{transform:translate(0,0)}}
+@keyframes glitch{0%,86%,100%{clip-path:inset(0 0 100% 0);transform:none}87%{clip-path:inset(18% 0 62% 0);transform:translateX(-6px)}89%{clip-path:inset(58% 0 22% 0);transform:translateX(7px)}91%{clip-path:inset(34% 0 48% 0);transform:translateX(-3px)}93%{clip-path:inset(0 0 100% 0)}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:6px;font-family:"Geist Mono",monospace;letter-spacing:.16em;font-weight:600}
+h1 .s3 b{background:var(--r);color:#fff;padding:1px 7px;margin-right:2px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 232px)}
+.star{position:absolute;right:-30px;bottom:-128px;width:clamp(200px,20vw,250px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(90,0,8,.28));animation:bob 4s ease-in-out infinite}
+.star .burst{position:absolute;left:-4%;top:18%;width:108%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line),12px 12px 0 var(--r);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.94);color:var(--ink);font-size:14px;font-weight:700}
+.snd svg{width:18px;height:18px}
+.snd[aria-pressed=true]{background:var(--r);color:#fff}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--r);color:var(--r)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(40px,5.4vw,58px);line-height:.95;margin:10px 0 16px;text-wrap:balance}
+h2 .sub{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;text-transform:none;font-weight:400;letter-spacing:0;font-size:clamp(20px,2.3vw,26px);color:var(--mute);margin-top:6px}
+.num{display:inline-flex;align-items:center;gap:10px}
+.num b{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;background:var(--ink);color:#fff;font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.06em}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 48px -34px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--r)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:54px;height:54px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:26px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.24) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#0b0b0c 0%,#3a0006 42%,#e3000f 100%);--glow:rgba(227,0,15,.6)}
+.ct.wa{background:linear-gradient(135deg,#063d22 0%,#128c4a 55%,#25d366 100%);--glow:rgba(18,140,74,.6)}
+.ct .ctx{position:relative;z-index:2;max-width:56%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"Geist Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(30px,3.3vw,38px);line-height:.95;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;white-space:nowrap;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:var(--r)}.ct.wa .go{color:#0a5c31}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-8px;bottom:0;height:calc(100% + 74px);width:auto;max-width:46%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+.band{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:40px;padding:16px 18px;border-radius:18px;background:var(--ink);color:#fff}
+.band p{margin:0;flex:1 1 260px;font-size:16px}
+.band p b{color:var(--r2)}
+.band a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.band a.s{background:var(--r);color:#fff}.band a.v{background:#25d366;color:#063d22}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,240px)}
+.ill:before{content:"";position:absolute;left:8%;right:8%;bottom:3%;aspect-ratio:1;border-radius:50%;background:var(--c,var(--rs));border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgba(60,0,6,.22))}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.pop.in img{animation:bob 4.5s ease-in-out .7s infinite}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px;border-top:4px solid var(--r)}
+.sp .big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(34px,4vw,46px);line-height:1;text-transform:uppercase;white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--r);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--r);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--rs)}
+.res>div.sd{background:#f2f2f4}
+.res .n{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(42px,5vw,58px);line-height:1;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--r);transition:width .3s}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--r);white-space:nowrap}
+/* tests */
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.flt button{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);font-size:14.5px;font-weight:700}
+.flt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.flt button span{font-family:"Geist Mono",monospace;font-size:12px;color:var(--r);margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.tc{padding:10px 10px 16px;display:flex;flex-direction:column}
+.tc.wide{grid-column:1/-1}
+.tc[hidden]{display:none}
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid .lb{position:absolute;top:10px;left:10px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(11,11,12,.78);color:#fff;font-family:"Geist Mono",monospace;letter-spacing:.06em}
+.vid .lb i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--r);margin-right:6px}
+.vid .pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.vid .pp svg{width:18px;height:18px}
+.tc .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 6px 0}
+.tc .hd h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:28px;margin:0;line-height:1}
+.tc .hd .mono{font-size:11.5px}
+.tc p.d{padding:6px 6px 0;margin:0;font-size:15px;color:var(--mute);line-height:1.5}
+.tc .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 6px 0}
+.chips span{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--rs);color:var(--r);font-weight:600}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--r);color:#fff;border-color:var(--r)}
+.btn.pri:hover{background:#c4000d;border-color:#c4000d}
+.btn svg{width:16px;height:16px}
+details{padding:0 6px}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;font-size:15px}
+.nchar{font-weight:500;color:var(--mute);font-size:13.5px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--r);color:var(--r);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:6px 0 0;padding:16px;border-radius:14px;background:#0b0b0c;color:#f1eef0;font:13px/1.6 "Geist Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.refn{margin-top:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-size:15px}
+.refn img{width:120px;border-radius:10px;flex:none;border:1px solid var(--line)}
+/* anatomy */
+.ana{margin-top:20px;padding:clamp(18px,3vw,26px)}
+.ana .tx{font:15px/1.9 "Geist Mono",monospace;margin:0}
+.ana .tx span{border-radius:6px;padding:2px 3px;transition:background .2s,box-shadow .2s;cursor:default}
+.ana .tx span.on{box-shadow:0 0 0 2px var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.leg button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid transparent;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.leg button i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink)}
+.leg button[aria-pressed=true]{border-color:var(--ink)}
+.ana .exp{margin-top:14px;padding:14px 16px;border-radius:14px;background:#f6f5f7;font-size:15.5px;min-height:3.2em}
+.ana .exp b{color:var(--r)}
+.k1{background:#ffd9dc}.k2{background:#ffe9b8}.k3{background:#d9ecff}.k4{background:#ffd2ef}.k5{background:#d6f5e3}.k6{background:#e8e2ff}.k7{background:#e6e6e6}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f textarea,.f select,.f input[type=text]{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:74px;resize:vertical}
+.f textarea:focus,.f select:focus{border-color:var(--ink);outline:none}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--r)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:640px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.f output{float:right;color:var(--r);font-weight:800}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12px;font-family:"Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff;font-weight:500;background:var(--ink)}
+.set td:nth-child(2){font-weight:800;color:var(--r);white-space:nowrap}
+.hfh{display:inline-flex;align-items:center;gap:10px;margin-top:6px}
+.hfh img{height:26px;width:auto}
+/* filtre */
+.blk{margin-top:20px;display:grid;gap:12px}
+.blk .card{padding:18px 20px}
+.bad{display:inline;background:#0b0b0c;color:#fff;padding:2px 8px;border-radius:6px;font-family:"Geist Mono",monospace;font-size:14px}
+.good{display:inline;background:var(--rs);color:var(--r);padding:2px 8px;border-radius:6px;font-family:"Geist Mono",monospace;font-size:14px;font-weight:600}
+.scan{margin-top:14px;padding:clamp(18px,3vw,24px)}
+.scan textarea{width:100%;min-height:110px;font:14px/1.6 "Geist Mono",monospace;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fafafa;resize:vertical}
+.scan .rs{margin-top:12px;font-size:15.5px;padding:12px 14px;border-radius:12px;background:#f2fbf5;color:#0a5c31;font-weight:600}
+.scan .rs.ko{background:var(--rs);color:#9b000a}
+.scan .rs ul{margin:6px 0 0;padding-left:20px;font-weight:500}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--rs);display:flex;gap:16px;align-items:center}
+.verd .lg{flex:none;width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;border:1px solid var(--line)}
+.verd .lg img{max-width:40px;max-height:40px}
+.verd .bs{font-size:clamp(30px,3.6vw,40px);color:var(--r);line-height:1}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 74px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:14px;width:40px;height:40px;border-radius:10px;background:var(--r);color:#fff;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:26px;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--r);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.prog{height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:var(--r);width:0;transition:width .3s}
+.sig{padding:64px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(32px,4vw,44px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+/* barre fixe */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,12,.94);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .35s ease}
+.dock.on{transform:none}
+.dock a{flex:1 1 0;max-width:300px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.dock a.s{background:var(--r);color:#fff}.dock a.v{background:#25d366;color:#063d22}
+.dock svg{width:18px;height:18px;flex:none}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;transition:.25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(190px,21vw,230px)}.htxt .lead{max-width:calc(100% - 220px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px;grid-template-columns:minmax(0,1fr)}.star{position:relative;right:auto;bottom:auto;width:210px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:84px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:190px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:100px;margin-top:108px}.ct{min-height:0;padding-top:112px}.ct .ctx{max-width:none}.ct .who{top:-74px;bottom:auto;right:8px;height:180px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 104px;gap:10px}.ill{width:104px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:30px}.dock a{font-size:14px}.refn{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html.js .pop{opacity:1;transform:none}}
+
+.mg.rea{font-size:clamp(70px,10.4vw,148px)}
+code{font-family:"Geist Mono",monospace;font-size:.88em;background:#f3f2f4;padding:1px 6px;border-radius:6px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.fc{padding:18px 18px 16px;position:relative}
+.fc .fn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--r);color:#fff;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:24px;box-shadow:3px 3px 0 var(--ink);margin-bottom:12px}
+.fc h3{font-size:18px}.fc p{margin:0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.verdict{margin-top:18px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+.dn{position:relative;width:200px;aspect-ratio:1}
+.dn svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dn .seg{transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)}
+.dn .dc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+.dn .dc b{font-size:64px}.dn .dc span{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.vt p{color:var(--mute);margin:0}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-weight:700;font-size:14.5px}
+.lgd i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.shot{margin:18px 0 0;padding:10px}
+.shot img{display:block;width:100%;height:auto;border-radius:12px}
+.shot figcaption{padding:10px 6px 2px;font-size:14px;color:var(--mute)}
+.need{margin-top:20px;padding:clamp(16px,3vw,24px);display:grid;gap:4px}
+.need label{display:flex;gap:14px;align-items:flex-start;min-height:44px;padding:8px 0;font-size:15.5px;cursor:pointer;line-height:1.45}
+.need input{width:22px;height:22px;accent-color:var(--r);flex:none;margin-top:1px}
+.needout{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f6f5f7;font-weight:600;font-size:15px}
+.needout.ok{background:#f2fbf5;color:#0a5c31}
+.inst{margin-top:20px;padding:clamp(16px,3vw,26px)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:#f2f2f4;gap:4px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;font-size:14.5px;font-weight:700;color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--ink);color:#fff}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
+.steps li{counter-increment:s;position:relative;padding-left:44px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps p{margin:3px 0 8px}
+.code{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.code pre{flex:1 1 260px;margin:0;max-height:none}
+.code .cp{align-self:center}
+.graph{margin-top:20px;padding:clamp(14px,2.5vw,22px)}
+.gwrap{position:relative;height:300px;border-radius:14px;background:#141416;background-image:radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.7px);background-size:20px 20px;overflow:hidden}
+.wires{position:absolute;inset:0;width:100%;height:100%}
+.wires path{fill:none;stroke:#e3000f;stroke-width:3;stroke-dasharray:8 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.nd{position:absolute;width:24%;min-width:150px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid #3a3a40;background:#232327;color:#fff;display:grid;gap:2px;transition:transform .2s,border-color .2s}
+.nd .mono{color:#a3a3ad;font-size:11px}.nd b{font-size:15.5px}.nd i{font-style:normal;font-family:"Geist Mono",monospace;font-size:11.5px;color:#ff8a93}
+.nd:hover{transform:translateY(-2px);border-color:#e3000f}
+.nd[aria-pressed=true]{border-color:#e3000f;box-shadow:0 0 0 3px rgba(227,0,15,.35)}
+.nd.hot{background:#e3000f;border-color:#e3000f}.nd.hot i{color:#fff}.nd.hot .mono{color:#ffd0d4}
+.gexp{margin-top:14px;padding:14px 16px;border-radius:14px;background:#f6f5f7;font-size:15.5px;min-height:3.4em}
+.gexp b{color:var(--r)}
+.presets{margin-top:20px}
+.set td.chg{color:#fff!important;background:var(--r)}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.oc{padding:16px 18px}.oc code{font-weight:600;font-size:14px;background:var(--rs);color:var(--r)}
+.oc p{margin:10px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.oc.hot{border:2px solid var(--r)}
+.cut{margin-top:22px;padding:clamp(16px,3vw,26px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px}
+.cut .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.cut textarea{width:100%;min-height:330px;font:13px/1.6 "Geist Mono",monospace;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fafafa;resize:vertical}
+.cut .f input{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+#cutList{display:grid;gap:10px;max-height:560px;overflow:auto;padding-right:4px}
+.sc{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.sc .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sc .h b{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:22px;text-transform:uppercase}
+.sc .h span{font-family:"Geist Mono",monospace;font-size:11.5px;padding:3px 8px;border-radius:7px;background:#f2f2f4}
+.sc .h span.t{background:var(--rs);color:var(--r);font-weight:600}
+.sc p{margin:8px 0 10px;font-size:14px;line-height:1.5}
+.sc .btn{min-height:40px;font-size:14px}
+.bon{margin-top:20px;padding:clamp(16px,3vw,26px)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow span{font-family:"Geist Mono",monospace;font-size:13px;padding:8px 12px;border-radius:10px;background:#f2f2f4;font-weight:600}
+.flow span.hot{background:var(--r);color:#fff}
+.flow em{font-style:normal;font-weight:800;color:var(--r)}
+@media(max-width:860px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.outs{grid-template-columns:repeat(2,minmax(0,1fr))}.cut{grid-template-columns:minmax(0,1fr)}.verdict{grid-template-columns:150px minmax(0,1fr)}.dn{width:150px}}
+@media(max-width:600px){.four,.outs{grid-template-columns:minmax(0,1fr)}.verdict{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:left}.gwrap{height:440px}.nd{width:62%}.nd[data-n="0"]{left:4%!important;top:4%!important}.nd[data-n="1"]{left:34%!important;top:27%!important}.nd[data-n="2"]{left:4%!important;top:52%!important}.nd[data-n="3"]{left:34%!important;top:76%!important}.wires{display:none}}
+</style></head><body>
+<div class="w">
+<div class="top"><img src="../_assets/cerega_tex/avatar.jpg" alt="Cerega"><div><b>Cerega</b><span class="mono">Créateur IA · CKRÉ</span></div><span class="fx"></span><span class="pill"><i></i>Guide · nov. 2026</span></div>
+
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Guide complet · ComfyUI · gratuit</div>
+  <h1><span class="serif s1">Le guide</span><span class="mg rea" data-t="REAVIDEO"><span>REAVIDEO</span></span><span class="s3"><b>1</b> vidéo → le prompt de chaque plan</span></h1>
+  <p class="lead">Tu donnes une vidéo à <b>ReaVideoBreakdown</b>, il te rend <b>le prompt de chaque plan, avec le timing</b>. C'est gratuit, open source et ça tourne dans ComfyUI. Voici ce qu'il fait, comment l'installer, comment le régler et comment transformer son analyse en prompts pour Seedance 2.5.</p>
+  <div class="star pop"><svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100.0,0.0 114.4,27.4 138.3,7.6 141.1,38.5 170.7,29.3 161.5,58.9 192.4,61.7 172.6,85.6 200.0,100.0 172.6,114.4 192.4,138.3 161.5,141.1 170.7,170.7 141.1,161.5 138.3,192.4 114.4,172.6 100.0,200.0 85.6,172.6 61.7,192.4 58.9,161.5 29.3,170.7 38.5,141.1 7.6,138.3 27.4,114.4 0.0,100.0 27.4,85.6 7.6,61.7 38.5,58.9 29.3,29.3 58.9,38.5 61.7,7.6 85.6,27.4" fill="#e3000f" stroke="#0b0b0c" stroke-width="3"/></svg><img src="../_assets/cerega_tex/11_ciseaux.webp" alt="Cerega en cartoon, qui découpe une pellicule en plans"></div>
+ </div>
+ <div class="reel"><video id="reel" src="media/rea_reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Activer le son</span></button></div>
+</header>
+
+<nav class="nav" aria-label="Sommaire"><a href="#fait">Ce qu'il fait</a><a href="#besoin">Ce qu'il te faut</a><a href="#install">Installation</a><a href="#workflow">Le workflow</a><a href="#reglages">Réglages</a><a href="#sorties">Ce qu'il sort</a><a href="#seedance">Vers Seedance</a><a href="#bonus">Le 2e nœud</a><a href="#regles">Les 5 règles</a></nav>
+
+<div class="intro"><div class="r">
+ <div class="get">
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Ce que l'outil fait vraiment, plan par plan</div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>L'installation, les commandes prêtes à copier</div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Les réglages selon ta vidéo, en un clic</div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Un découpeur qui prépare chaque plan pour Seedance</div>
+ </div>
+ <div class="bio card"><img src="../_assets/cerega_tex/avatar.jpg" alt=""><div><b>Sergey · Cerega</b>, cofondateur de CKRÉ. Je teste les nouveaux outils IA dès leur sortie et je te donne ce qui marche vraiment, sans blabla.</div></div>
+</div><div class="ill pop" style="--c:#ffd9dc"><img src="../_assets/cerega_tex/13_pouces.webp" alt="" loading="lazy"></div></div>
+
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="../_assets/cerega_tex/02_diplome.webp" alt="" loading="lazy"></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="../_assets/cerega_tex/03_smartphone.webp" alt="" loading="lazy"></a>
+</div>
+
+<section id="fait"><div class="shd"><div class="r">
+ <div class="mono num"><b>01</b>Ce qu'il fait</div>
+ <h2 class="bs">Quatre choses, plan par plan<span class="sub">Tu lui donnes une vidéo, il fait le reste</span></h2>
+ <p>ReaVideoBreakdown, ce sont deux nœuds ComfyUI. Le premier, celui de ma vidéo, découpe ta vidéo en plans puis analyse chaque plan avec un modèle vision qui tourne sur ton PC.</p>
+</div><div class="ill pop" style="--c:#d9ecff"><img src="../_assets/cerega_tex/06_loupe.webp" alt="" loading="lazy"></div></div>
+ <div class="four">
+  <div class="card fc"><span class="fn">1</span><h3>Il découpe en plans</h3><p>Il repère les coupes, les fondus et les flashs, puis fusionne les plans trop courts.</p></div>
+  <div class="card fc"><span class="fn">2</span><h3>Il dit comment c'est fait</h3><p>Tourné en vrai, vidéo IA, rendu 3D, motion design, capture d'écran, plan fixe animé, 2D…</p></div>
+  <div class="card fc"><span class="fn">3</span><h3>Il mesure la caméra</h3><p>Mesurée, pas devinée : panoramique en pixels par seconde, zoom en % par seconde, caméra à la main ou fluide.</p></div>
+  <div class="card fc"><span class="fn">4</span><h3>Il écrit le prompt</h3><p>Un prompt texte-vers-vidéo par plan, prêt à coller dans ton modèle vidéo, avec le timing.</p></div>
+ </div>
+ <div class="card verdict">
+  <div class="dn"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#f2f2f4" stroke-width="20"/><circle class="seg s1" cx="60" cy="60" r="46" fill="none" stroke="#e3000f" stroke-width="20" pathLength="100" stroke-dasharray="38 62" stroke-dashoffset="25"/><circle class="seg s2" cx="60" cy="60" r="46" fill="none" stroke="#0b0b0c" stroke-width="20" pathLength="100" stroke-dasharray="36 64" stroke-dashoffset="-13"/><circle class="seg s3" cx="60" cy="60" r="46" fill="none" stroke="#c8c6cc" stroke-width="20" pathLength="100" stroke-dasharray="26 74" stroke-dashoffset="-49"/></svg><div class="dc"><b class="bs">3</b><span>plans</span></div></div>
+  <div class="vt">
+   <div class="mono">L'exemple de ma vidéo</div>
+   <h3 class="bs" style="font-size:clamp(30px,3.6vw,42px);line-height:1;margin:6px 0 10px">38 % IA, 36 % 3D, 26 % tourné</h3>
+   <p>Sur cette vidéo de cathédrale en ruine, il trouve trois plans de natures différentes. Moi à l'œil, je ne l'aurais jamais vu.</p>
+   <div class="lgd"><span><i style="background:#e3000f"></i>Vidéo IA · 38 %</span><span><i style="background:#0b0b0c"></i>Rendu 3D · 36 %</span><span><i style="background:#c8c6cc"></i>Tourné · 26 %</span></div>
+  </div>
+ </div>
+ <figure class="shot card"><img src="media/exemple_workflow.jpg" alt="Capture du workflow ReaVideoBreakdown dans ComfyUI sur la vidéo de cathédrale : chargement de la vidéo, modèle vision, nœud d'analyse, rapports texte et images clés des trois plans" loading="lazy"><figcaption>Le workflow sur cette vidéo, capture de la galerie du dépôt officiel : la vidéo à gauche, l'analyse au centre, les rapports et les images clés de chaque plan à droite.</figcaption></figure>
+</section>
+
+<section id="besoin"><div class="shd"><div class="r">
+ <div class="mono num"><b>02</b>Ce qu'il te faut</div>
+ <h2 class="bs">Trois choses sur ton PC<span class="sub">Le seul vrai prérequis</span></h2>
+ <p>C'est le seul « truc » de l'outil : il tourne en local. Coche ce que tu as déjà, je te dis où tu en es.</p>
+</div><div class="ill pop" style="--c:#e8e2ff"><img src="../_assets/cerega_tex/08_laptop.webp" alt="" loading="lazy"></div></div>
+ <div class="card need r">
+  <label><input type="checkbox" data-need> <span><b>ComfyUI installé</b> et à jour. Le deuxième nœud demande une version récente.</span></label>
+  <label><input type="checkbox" data-need> <span><b>Un modèle vision</b> chargé avec le nœud CLIPLoader : qwen_image, joyimage, ovis, gemma, qwen3vl ou minimax. Les exemples du dépôt tournent avec Qwen3.5 9B.</span></label>
+  <label><input type="checkbox" data-need> <span><b>Une carte graphique</b>. Le réglage max_side limite la mémoire vidéo utilisée, on y revient plus bas.</span></label>
+  <div class="needout" id="needOut" aria-live="polite"></div>
+ </div>
+ <p class="note r">Attention : un CLIP classique de Stable Diffusion (SD1.5, SDXL) ne voit pas les images. Il faut un modèle vision, sinon l'outil t'affiche un avertissement au lieu d'analyser.</p>
+</section>
+
+<section id="install"><div class="shd"><div class="r">
+ <div class="mono num"><b>03</b>Installation</div>
+ <h2 class="bs">Deux minutes<span class="sub">Trois commandes, puis tu redémarres</span></h2>
+ <p>Le nœud n'ajoute que deux dépendances légères (numpy et OpenCV), le reste est déjà dans ComfyUI.</p>
+</div><div class="ill pop" style="--c:#d6f5e3"><img src="../_assets/cerega_tex/09_prof.webp" alt="" loading="lazy"></div></div>
+ <div class="card inst r">
+  <div class="seg" role="tablist" aria-label="Méthode d'installation"><button role="tab" aria-selected="true" data-tab="cli">Ligne de commande</button><button role="tab" aria-selected="false" data-tab="mgr">ComfyUI Manager</button></div>
+  <div data-pane="cli">
+   <ol class="steps">
+    <li><p>Ouvre un terminal dans le dossier <code>custom_nodes</code> de ComfyUI :</p><div class="code"><pre>cd ComfyUI/custom_nodes</pre><button class="btn cp" data-copy="cd ComfyUI/custom_nodes">Copier</button></div></li>
+    <li><p>Récupère le nœud :</p><div class="code"><pre>git clone https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown.git</pre><button class="btn cp" data-copy="git clone https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown.git">Copier</button></div></li>
+    <li><p>Installe ses dépendances :</p><div class="code"><pre>cd ComfyUI-ReaVideoBreakdown
+pip install -r requirements.txt</pre><button class="btn cp" data-copy="cd ComfyUI-ReaVideoBreakdown&#10;pip install -r requirements.txt">Copier</button></div></li>
+    <li><p><b>Redémarre ComfyUI.</b> Le nœud apparaît dans la catégorie <code>RE-VIDEO/breakdown</code>.</p></li>
+   </ol>
+  </div>
+  <div data-pane="mgr" hidden>
+   <ol class="steps">
+    <li><p>Ouvre <b>ComfyUI Manager</b> puis <b>Custom Nodes Manager</b>.</p></li>
+    <li><p>Cherche <code>ReaVideoBreakdown</code>. Le dépôt indique qu'il y sera listé une fois enregistré sur le Comfy Registry : s'il n'apparaît pas encore, passe par la ligne de commande.</p></li>
+    <li><p>Installe, puis <b>redémarre ComfyUI</b>.</p></li>
+   </ol>
+  </div>
+  <p class="note" style="margin:16px 0 0">Le dépôt fournit aussi un workflow d'exemple tout prêt : <code>example_workflows/rea_breakdown.json</code>. Glisse-le dans ComfyUI pour partir de là.</p>
+ </div>
+</section>
+
+<div class="band"><p>Tu veux maîtriser ComfyUI et les workflows IA <b>de A à Z</b> ?</p><a class="s" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener">Rejoindre le Skool</a><a class="v" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener">Canal WhatsApp</a></div>
+
+<section id="workflow"><div class="shd"><div class="r">
+ <div class="mono num"><b>04</b>Le workflow</div>
+ <h2 class="bs">Quatre nœuds à brancher<span class="sub">Clique sur un nœud pour savoir à quoi il sert</span></h2>
+</div><div class="ill pop" style="--c:#ffe9b8"><img src="../_assets/cerega_tex/07_clap.webp" alt="" loading="lazy"></div></div>
+ <div class="card graph">
+  <div class="gwrap">
+   <svg class="wires" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M230 90 C 270 90, 270 90, 300 90"/><path d="M520 70 C 600 70, 620 120, 690 120"/><path d="M520 110 C 600 110, 620 150, 690 150"/><path d="M520 240 C 610 240, 620 190, 690 185"/></svg>
+   <button class="nd" data-n="0" style="left:2%;top:15%"><span class="mono">Charger</span><b>LoadVideo</b></button>
+   <button class="nd" data-n="1" style="left:30%;top:10%"><span class="mono">Découper</span><b>GetVideoComponents</b><i>images · frame_rate</i></button>
+   <button class="nd" data-n="2" style="left:30%;top:64%"><span class="mono">Voir</span><b>CLIPLoader</b><i>modèle vision</i></button>
+   <button class="nd hot" data-n="3" style="left:69%;top:30%"><span class="mono">Analyser</span><b>Video Breakdown</b><i>Rea · native VLM</i></button>
+  </div>
+  <div class="gexp" id="gExp" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="reglages"><div class="shd"><div class="r">
+ <div class="mono num"><b>05</b>Réglages</div>
+ <h2 class="bs">Règle selon ta vidéo<span class="sub">Choisis ton cas, les valeurs s'ajustent</span></h2>
+ <p>Les valeurs par défaut marchent bien. Pour les ajuster, je suis les conseils du dépôt : choisis ton cas, les réglages qui bougent passent en rouge.</p>
+</div><div class="ill pop" style="--c:#ffd9dc"><img src="../_assets/cerega_tex/05_machoire.webp" alt="" loading="lazy"></div></div>
+ <div class="needs presets" id="presets">
+  <button data-p="def" aria-pressed="true">Par défaut</button>
+  <button data-p="fast" aria-pressed="false">Pub, trailer, montage rapide</button>
+  <button data-p="long" aria-pressed="false">Plan-séquence, peu de coupes</button>
+  <button data-p="detail" aria-pressed="false">Plans très détaillés</button>
+  <button data-p="json" aria-pressed="false">Je veux un JSON fiable</button>
+  <button data-p="zh" aria-pressed="false">Rapport en chinois</button>
+ </div>
+ <div class="card set"><table>
+  <thead><tr><th>Réglage</th><th>Valeur</th><th>Ce que ça fait</th></tr></thead>
+  <tbody id="setBody"></tbody></table></div>
+ <p class="note r" id="setWhy"></p>
+</section>
+
+<section id="sorties"><div class="shd"><div class="r">
+ <div class="mono num"><b>06</b>Ce qu'il sort</div>
+ <h2 class="bs">Six sorties<span class="sub">Celle qui t'intéresse : prompts</span></h2>
+ <p>Toutes les sorties décrivent la même analyse, sous des formes différentes. Pour refaire une vidéo, c'est <code>prompts</code> qui compte : un prompt par plan, avec son timing.</p>
+</div><div class="ill pop" style="--c:#d9ecff"><img src="../_assets/cerega_tex/04_megaphone.webp" alt="" loading="lazy"></div></div>
+ <div class="outs">
+  <div class="card oc hot"><code>prompts</code><p>Un prompt vidéo par plan, délimité par <code>[Shot NN | temps | durée | type]</code>. Celle que tu colles dans ton modèle vidéo.</p></div>
+  <div class="card oc"><code>video_md</code><p>Le rapport complet : chronologie, détail de chaque plan, mouvement de caméra mesuré.</p></div>
+  <div class="card oc"><code>breakdown_json</code><p>La même analyse en JSON structuré, pour un script ou pour le deuxième nœud.</p></div>
+  <div class="card oc"><code>summary</code><p>Le verdict en une ligne : nombre de plans, durée, part d'IA, de 3D et de tourné.</p></div>
+  <div class="card oc"><code>keyframes</code><p>La première image de chaque plan, à brancher sur un nœud Preview Image.</p></div>
+  <div class="card oc"><code>shot_count</code><p>Le nombre de plans détectés.</p></div>
+ </div>
+ <figure class="shot card r"><img src="media/exemple_drift.jpg" alt="Capture d'un autre exemple du dépôt : une voiture blanche qui drifte de nuit, découpée en deux plans tournés en vrai" loading="lazy"><figcaption>Un autre exemple du dépôt : un drift de nuit, découpé en 2 plans, tournés en vrai à 100 %.</figcaption></figure>
+</section>
+
+<section id="seedance"><div class="shd"><div class="r">
+ <div class="mono num"><b>07</b>Vers Seedance 2.5</div>
+ <h2 class="bs">Un plan, un prompt<span class="sub">Colle la sortie prompts, je la découpe pour toi</span></h2>
+ <p>Colle ici la sortie <code>prompts</code> de ComfyUI. Je la découpe plan par plan, j'ajoute ton personnage en référence si tu en as un, et tu copies chaque plan dans Seedance 2.5 avec la bonne durée. Un exemple est déjà collé pour tester.</p>
+</div><div class="ill pop" style="--c:#ffe9b8"><img src="../_assets/cerega_tex/10_dunk.webp" alt="" loading="lazy"></div></div>
+ <div class="card cut">
+  <div class="cutin">
+   <label for="cutIn" class="lab">La sortie prompts</label>
+   <textarea id="cutIn"></textarea>
+   <label class="tg"><input type="checkbox" id="cutRef"> J'ajoute mon personnage (@image1)</label>
+   <div class="f" id="cutRoleW" hidden><label for="cutRole">Qui il remplace dans la vidéo</label><input type="text" id="cutRole" value="the main character"></div>
+  </div>
+  <div class="cutout"><div class="oh"><span class="mono" id="cutN"></span><button class="btn" id="cutAll">Tout copier</button></div><div id="cutList"></div></div>
+ </div>
+ <p class="note r">Garde l'ordre des timings : ce sont eux qui te donnent l'ordre des plans au montage. Relis chaque prompt avant de lancer, le modèle vision décrit ce qu'il voit et peut se tromper sur un détail.</p>
+</section>
+
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Refais n'importe quelle vidéo, en mieux</strong><span class="t">Dans le Skool, on te montre comment passer d'une référence à ton propre film IA, plan par plan.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="../_assets/cerega_tex/07_clap.webp" alt="" loading="lazy"></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Partage tes breakdowns</strong><span class="t">Montre ce que l'outil a trouvé sur tes références et récupère les workflows des autres.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="../_assets/cerega_tex/04_megaphone.webp" alt="" loading="lazy"></a>
+</div>
+
+<section id="bonus"><div class="r">
+ <div class="mono num"><b>08</b>Le 2e nœud</div>
+ <h2 class="bs">Remplacer les persos<span class="sub">VideoPrompt Mod With References</span></h2>
+ <p>Le deuxième nœud prend l'analyse du premier, jusqu'à 9 images de référence et une consigne en anglais simple, puis réécrit toute la vidéo en un seul prompt pour MiniMax H3 (mode Ref2VA).</p>
+</div>
+ <div class="card bon r">
+  <div class="flow"><span>breakdown_json</span><em>+</em><span>image_1 … image_9</span><em>+</em><span>ta consigne</span><em>→</em><span class="hot">prompt MiniMax H3</span></div>
+  <p style="margin:16px 0 6px"><b>Exemple de consigne</b>, tirée du dépôt :</p>
+  <div class="code"><pre>use image_1 as the woman, replace character-1, make her speak</pre><button class="btn cp" data-copy="use image_1 as the woman, replace character-1, make her speak">Copier</button></div>
+  <p class="note" style="margin:14px 0 0">La règle à ne pas rater : l'image que tu mets en <code>image_N</code> ici doit être la même, dans le même emplacement, que <code>ref_image_N</code> sur le nœud MiniMax H3. C'est ce qui fait correspondre les <code>&lt;Picture N&gt;</code> du prompt. Et l'audio se branche directement sur le nœud H3, pas sur celui-ci.</p>
+ </div>
+</section>
+
+<section id="regles"><div class="shd"><div class="r">
+ <div class="mono num"><b>09</b>Les 5 règles</div>
+ <h2 class="bs">Pour que ça marche<span class="sub">Ce que j'ai retenu</span></h2>
+</div><div class="ill pop" style="--c:#ffd9dc"><img src="../_assets/cerega_tex/09_prof.webp" alt="" loading="lazy"></div></div>
+ <ol class="rules r">
+  <li class="card"><h3>Un modèle vision, pas un CLIP</h3><p>C'est lui qui regarde chaque plan. Sans modèle vision, l'outil ne voit rien.</p></li>
+  <li class="card"><h3>Règle la sensibilité selon le montage</h3><p>Monte-la pour une pub ou un trailer qui coupe vite, baisse-la pour un plan-séquence.</p></li>
+  <li class="card"><h3>Température à 0,5 maximum</h3><p>Plus haut, les descriptions sont plus vivantes mais le JSON se casse.</p></li>
+  <li class="card"><h3>Garde les timings</h3><p>Les temps dans les délimiteurs <code>[Shot NN]</code> te donnent l'ordre des plans pour remonter la vidéo.</p></li>
+  <li class="card"><h3>Relis avant de générer</h3><p>Le modèle vision décrit ce qu'il voit, il n'invente pas, mais il peut rater un détail. Et l'outil vient de sortir : ça peut encore bouger.</p></li>
+ </ol>
+ <div class="five card r"><div class="mono" style="margin-bottom:10px">La méthode en cinq lignes</div><ol>
+  <li>Installe le nœud et charge un modèle vision avec CLIPLoader.</li>
+  <li>Branche LoadVideo, GetVideoComponents et Video Breakdown.</li>
+  <li>Règle la sensibilité selon le rythme de ta vidéo, lance.</li>
+  <li>Récupère la sortie prompts, découpe-la plan par plan.</li>
+  <li>Génère chaque plan dans Seedance 2.5, remonte dans l'ordre des timings.</li>
+ </ol></div>
+ <div class="five card r"><div class="mono" style="margin-bottom:4px">Ta checklist avant de lancer</div><div class="chk" id="chk">
+  <label><input type="checkbox"><span>Le nœud est installé et ComfyUI redémarré</span></label>
+  <label><input type="checkbox"><span>Un modèle vision est chargé dans CLIPLoader</span></label>
+  <label><input type="checkbox"><span>Le fps de la vidéo est bien branché</span></label>
+  <label><input type="checkbox"><span>La sensibilité correspond au rythme de la vidéo</span></label>
+  <label><input type="checkbox"><span>La température est à 0,5 ou moins</span></label>
+ </div><div class="prog"><i id="chkP"></i></div></div>
+</section>
+
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Le guide t'a servi ? La suite est ici</strong><span class="t">Des cours de A à Z, des lives et des concours pour sortir tes propres films IA.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="../_assets/cerega_tex/01_hero.webp" alt="" loading="lazy"></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Toutes les ressources au même endroit</strong><span class="t">Les guides, les workflows et les nouveautés partagés avec plus de 400 créateurs IA.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="../_assets/cerega_tex/14_pointe_bas.webp" alt="" loading="lazy"></a>
+</div>
+
+<div class="sig"><div class="serif">Sergey Likharyev</div><div class="mono" style="margin-top:6px">CERËGA · CKRÉ · 2026</div></div>
+<footer>Outil : <a href="https://github.com/benjiyaya/ComfyUI-ReaVideoBreakdown" target="_blank" rel="noopener">ComfyUI-ReaVideoBreakdown</a> (licence MIT), d'après la méthode <a href="https://github.com/JuneYaooo/rea-video" target="_blank" rel="noopener">rea-video</a>. Captures d'exemple tirées de la galerie du dépôt. Documentation consultée le 27 novembre 2026.</footer>
+</div>
+
+<div class="dock" id="dock"><a class="s" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>Rejoindre le Skool</a><a class="v" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>Canal WhatsApp</a></div>
+<div class="toast" id="toast">Copié ✓</div>
+<script>
+{
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const toast=$("#toast");
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  if(btn){const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte";setTimeout(()=>{btn.textContent=o},1800)}
+  if(ok){toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),1400)}
+}
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>copyText(b.dataset.copy,b)));
+/* son du Reel */
+const hv=$("#reel"),sb=$("#snd");
+sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* barre fixe */
+const dock=$("#dock");
+new IntersectionObserver(es=>{for(const e of es)dock.classList.toggle("on",!e.isIntersecting)},{threshold:0}).observe($(".hero"));
+/* apparitions */
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+/* anneau : se remplit à l'arrivée */
+const segs=$$(".dn .seg"),full=segs.map(s=>s.getAttribute("stroke-dasharray"));
+segs.forEach(s=>s.setAttribute("stroke-dasharray","0 100"));
+new IntersectionObserver((es,o)=>{for(const e of es)if(e.isIntersecting){segs.forEach((s,i)=>setTimeout(()=>s.setAttribute("stroke-dasharray",full[i]),i*250));o.disconnect()}},{threshold:.4}).observe($(".dn"));
+/* prérequis */
+const nb=$$("[data-need]"),no=$("#needOut");
+function need(){const n=nb.filter(b=>b.checked).length;no.className="needout"+(n===3?" ok":"");no.textContent=n===3?"Tout est prêt : passe à l'installation.":n===0?"Coche ce que tu as déjà.":"Il te manque "+(3-n)+" élément"+(3-n>1?"s":"")+" avant d'installer le nœud."}
+nb.forEach(b=>b.addEventListener("change",need));need();
+/* onglets */
+$$(".inst [role=tab]").forEach(t=>t.addEventListener("click",()=>{$$(".inst [role=tab]").forEach(x=>x.setAttribute("aria-selected",String(x===t)));$$(".inst [data-pane]").forEach(p=>p.hidden=p.dataset.pane!==t.dataset.tab)}));
+/* graphe */
+const ND=[["LoadVideo","charge ta vidéo dans ComfyUI. N'importe quelle source : un Reel, une pub, un extrait de film."],["GetVideoComponents","sépare la vidéo en images et récupère son nombre d'images par seconde. Branche « images » sur images et « frame_rate » sur fps du nœud d'analyse."],["CLIPLoader","charge le modèle vision (qwen_image, joyimage, ovis, gemma, qwen3vl, minimax…). C'est lui qui « regarde » chaque plan. Branche sa sortie clip sur le nœud d'analyse."],["Video Breakdown (Rea · native VLM)","le cœur : il détecte les coupes, mesure la caméra par flux optique, montre 8 images de chaque plan au modèle vision et écrit le rapport et un prompt par plan."]];
+const ge=$("#gExp");
+function nd(i){$$(".nd").forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));ge.innerHTML="<b>"+ND[i][0]+"</b> : "+ND[i][1]}
+$$(".nd").forEach(b=>b.addEventListener("click",()=>nd(+b.dataset.n)));nd(3);
+/* réglages */
+const ROWS=[["sensitivity","0.5","La sensibilité du détecteur de coupes : plus haut, il trouve plus de plans."],["min_shot_seconds","0.24","Les plans plus courts sont fusionnés avec leur voisin."],["frames_per_shot","8","Le nombre d'images de chaque plan montrées au modèle vision (1 à 32)."],["max_side","512","La taille maximale des images envoyées au modèle : limite la mémoire vidéo."],["temperature","0.4","La créativité du modèle vision : plus bas, plus le JSON est fiable."],["max_length","1024","Le nombre maximum de mots générés par plan."],["language","en","La langue du rapport et des prompts : en ou zh."]];
+const PRE={def:[{},"Les valeurs par défaut du nœud : un bon point de départ pour la plupart des vidéos."],fast:[{sensitivity:"0.7"},"Une pub ou un trailer coupe vite : monte la sensibilité pour qu'il ne rate aucune coupe. 0,7 est mon point de départ, ajuste selon le résultat."],long:[{sensitivity:"0.3"},"Sur un plan-séquence, baisse la sensibilité pour qu'il ne coupe pas au milieu d'un mouvement de caméra. 0,3 est mon point de départ."],detail:[{max_side:"768"},"Pour des plans chargés en détails, monte max_side à 768, voire 1024 : il voit plus de détails, mais utilise plus de mémoire vidéo."],json:[{temperature:"0.3"},"Garde la température à 0,5 maximum : au-dessus, les descriptions sont plus vivantes mais la structure se casse."],zh:[{language:"zh"},"En zh, le rapport, les étiquettes et les prompts passent en chinois."]};
+const tb=$("#setBody");
+function preset(k){const [ch,why]=PRE[k];$$("#presets button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===k)));
+  tb.innerHTML=ROWS.map(([n,v,d])=>{const nv=ch[n];return `<tr><td><code>${n}</code></td><td${nv?' class="chg"':''}>${nv||v}</td><td>${d}</td></tr>`}).join("");$("#setWhy").textContent=why}
+$$("#presets button").forEach(b=>b.addEventListener("click",()=>preset(b.dataset.p)));preset("def");
+/* découpeur */
+const TYPES={live_action:"Tourné",ai_video:"Vidéo IA","3d_render":"Rendu 3D",code_motion_graphics:"Motion design",motion_graphics:"Motion design",screen_capture:"Capture d'écran",still_pan:"Plan fixe animé","2d_animation":"Animation 2D"};
+const EX="[Shot 00 | 00:00.00-00:04.20 | 4.20s | 3d_render]\nA slow dolly forward through a ruined gothic cathedral, broken stone arches and fallen pillars, warm god rays through shattered stained glass, dust floating in the light, cinematic fantasy mood.\n\n[Shot 01 | 00:04.20-00:07.20 | 3.00s | live_action]\nA woman in a flowing golden gown walks away from the camera down the cathedral nave, handheld camera following at a distance, soft sunlight from high windows, ruined stone walls on both sides.\n\n[Shot 02 | 00:07.20-00:11.60 | 4.40s | ai_video]\nClose-up of the woman turning her head toward the light, her gown glowing in the sun rays, slow push-in, shallow depth of field, dust particles drifting, ethereal fantasy atmosphere.";
+const ci=$("#cutIn"),cl=$("#cutList"),cr=$("#cutRef"),crw=$("#cutRoleW"),crole=$("#cutRole");
+ci.value=EX;let shots=[];
+function parse(){
+  const re=/^\[Shot\s*(\d+)\s*\|([^|\]]*)\|([^|\]]*)(?:\|([^\]]*))?\]\s*$/gm;const t=ci.value;const hs=[...t.matchAll(re)];
+  shots=hs.map((m,i)=>{const end=i+1<hs.length?hs[i+1].index:t.length;const body=t.slice(m.index+m[0].length,end).trim();
+    let time=m[2].trim(),dur=m[3].trim(),kind=(m[4]||"").trim();if(!m[4]){kind=dur;dur=""}
+    if(!dur){const tt=time.split("-");if(tt.length===2){const sec=s=>{const p=s.trim().split(":").map(Number);return p.length===2?p[0]*60+p[1]:+p[0]};dur=(sec(tt[1])-sec(tt[0])).toFixed(2)+"s"}}
+    return {n:m[1],time,dur,kind,body}}).filter(s=>s.body);
+  render()}
+function out(s){let p=s.body;if(cr.checked){const r=(crole.value.trim()||"the main character");p="@image1 is "+r+", 100% matches @image1. "+p}return p}
+function render(){
+  $("#cutN").textContent=shots.length?shots.length+" plan"+(shots.length>1?"s":""):"Aucun plan reconnu";
+  if(!shots.length){cl.innerHTML='<div class="needout">Colle une sortie qui commence par [Shot 00 | …].</div>';return}
+  cl.innerHTML="";shots.forEach(s=>{const d=parseFloat(s.dur)||0,sd=Math.max(4,Math.ceil(d));const el=document.createElement("div");el.className="sc";
+    el.innerHTML=`<div class="h"><b>Plan ${s.n}</b><span>${s.time}</span><span class="t">${TYPES[s.kind]||s.kind||"?"}</span><span>Durée à régler : ${sd} s</span></div><p></p><button class="btn pri">Copier ce plan</button>`;
+    $("p",el).textContent=out(s);$("button",el).addEventListener("click",e=>copyText(out(s),e.currentTarget));cl.appendChild(el)})}
+ci.addEventListener("input",parse);cr.addEventListener("change",()=>{crw.hidden=!cr.checked;render()});crole.addEventListener("input",render);
+$("#cutAll").addEventListener("click",e=>copyText(shots.map(s=>"[Plan "+s.n+" · "+s.time+"]\n"+out(s)).join("\n\n"),e.currentTarget));parse();
+/* checklist */
+const KEY="cerega-rea-check";let st=[];try{st=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+const boxes=$$("#chk input"),prog=()=>{$("#chkP").style.width=(boxes.filter(b=>b.checked).length/boxes.length*100)+"%"};
+boxes.forEach((i,k)=>{i.checked=!!st[k];i.addEventListener("change",()=>{st[k]=i.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}prog()})});prog();
+}
+</script>
+</body></html>

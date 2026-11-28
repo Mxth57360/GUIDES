@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide MAGI-2 · Cerega</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide MAGI-2 · Cerega">
+<meta property="og:description" content="Mes 7 prompts MAGI-2 prêts à copier, le vrai prix face à Seedance 2.5, mes réglages Higgsfield et un constructeur de prompt.">
+<meta property="og:image" content="https://mxth57360.github.io/GUIDES/magi-2-hdbz30u7xr/og.jpg">
+<meta property="og:url" content="https://mxth57360.github.io/GUIDES/magi-2-hdbz30u7xr/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mxth57360.github.io/GUIDES/magi-2-hdbz30u7xr/og.jpg">
+<meta name="description" content="Le guide MAGI-2 de Cerega : 7 prompts testés, le prix face à Seedance 2.5, les réglages Higgsfield et un constructeur de prompt.">
+<link rel="stylesheet" href="../_assets/fonts/cerega.css">
+<style>
+/* VOICE: Cerega, cash et concret, tutoiement
+   IDEA: la fiche labo de Cerega, blanc à points, encre noire, rouge signal
+   COLOUR and TYPE: blanc #fff, encre #0b0b0c, rouge #e3000f ; Big Shoulders Display, Geist, Geist Mono, Instrument Serif italique
+   LAYOUT: colonne 760px, widgets à 1080px, CTA Skool + WhatsApp répétés + barre fixe */
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b0c;--mute:#5f5f68;--line:#e9e7ea;--r:#e3000f;--r2:#ff3344;--rs:#fff0f1;--card:#fff;--dot:rgba(11,11,12,.09);--wa:#128c4a;--sh:rgba(120,0,10,.20)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(var(--dot) 1.4px,transparent 1.9px);background-size:24px 24px;padding-bottom:84px}
+a{color:var(--r)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.r{max-width:760px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.bs{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+.top{display:flex;align-items:center;gap:12px;padding:20px 0}
+.top img{width:42px;height:42px;border-radius:50%;border:2px solid var(--r)}
+.top b{display:block;font-size:15px;line-height:1.2}.top .mono{white-space:nowrap}.top .fx{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--r);box-shadow:0 0 0 4px var(--rs);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(18px,4vw,44px) 0 104px}
+.kick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kick img{height:20px;width:auto}
+h1{margin:12px 0 0;line-height:.9}
+h1 .s1{display:block;font-size:clamp(36px,4.8vw,52px)}
+.mg{position:relative;display:inline-block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(96px,15vw,190px);line-height:.82;letter-spacing:-.005em;padding:6px 18px 12px 0;color:var(--ink);animation:rise .9s cubic-bezier(.2,.9,.25,1.15) both}
+.mg span{position:relative;z-index:2;background:linear-gradient(100deg,var(--ink) 0 38%,#5a5a62 46%,#fff 50%,#5a5a62 54%,var(--ink) 62% 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 6s ease-in-out 1.2s infinite}
+.mg:before{content:attr(data-t);position:absolute;left:7px;top:13px;z-index:1;color:transparent;-webkit-text-stroke:2.5px var(--r);animation:jit 4s steps(1) infinite}
+.mg:after{content:attr(data-t);position:absolute;left:0;top:6px;z-index:3;color:var(--r);clip-path:inset(0 0 100% 0);animation:glitch 4.5s steps(1) 1.5s infinite}
+@keyframes sweep{0%{background-position:100% 0}50%,100%{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(.2em) skewX(-8deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes jit{0%{transform:translate(0,0)}22%{transform:translate(2px,-1px)}23%{transform:translate(-3px,2px)}24%{transform:translate(0,0)}70%{transform:translate(1px,1px)}71%{transform:translate(0,0)}}
+@keyframes glitch{0%,86%,100%{clip-path:inset(0 0 100% 0);transform:none}87%{clip-path:inset(18% 0 62% 0);transform:translateX(-6px)}89%{clip-path:inset(58% 0 22% 0);transform:translateX(7px)}91%{clip-path:inset(34% 0 48% 0);transform:translateX(-3px)}93%{clip-path:inset(0 0 100% 0)}}
+h1 .s3{display:block;font-size:clamp(15px,1.75vw,20px);margin-top:6px;font-family:"Geist Mono",monospace;letter-spacing:.16em;font-weight:600}
+h1 .s3 b{background:var(--r);color:#fff;padding:1px 7px;margin-right:2px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 0;max-width:560px}
+.lead b{color:var(--ink)}
+.htxt{position:relative}
+.htxt .lead{max-width:calc(100% - 232px)}
+.star{position:absolute;right:-30px;bottom:-128px;width:clamp(200px,20vw,250px);z-index:2;pointer-events:none}
+.star img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 22px 22px rgba(90,0,8,.28));animation:bob 4s ease-in-out infinite}
+.star .burst{position:absolute;left:-4%;top:18%;width:108%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 40px 80px -40px var(--sh),0 0 0 1px var(--line),12px 12px 0 var(--r);transform:rotate(1.5deg)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.94);color:var(--ink);font-size:14px;font-weight:700}
+.snd svg{width:18px;height:18px}
+.snd[aria-pressed=true]{background:var(--r);color:#fff}
+/* nav */
+.nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-block:1px solid var(--line);margin-top:28px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--r);color:var(--r)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0 0}
+h2{font-size:clamp(40px,5.4vw,58px);line-height:.95;margin:10px 0 16px;text-wrap:balance}
+h2 .sub{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;text-transform:none;font-weight:400;letter-spacing:0;font-size:clamp(20px,2.3vw,26px);color:var(--mute);margin-top:6px}
+.num{display:inline-flex;align-items:center;gap:10px}
+.num b{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;background:var(--ink);color:#fff;font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.06em}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 48px -34px var(--sh)}
+.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.get div{display:flex;gap:12px;align-items:flex-start;padding:16px;font-size:15.5px;line-height:1.45}
+.get svg{flex:none;width:26px;height:26px;color:var(--r)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.bio img{width:54px;height:54px;border-radius:50%;flex:none}
+.bio b{color:var(--ink)}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:84px}
+.ct{position:relative;display:block;min-height:262px;padding:26px 24px 24px;border-radius:26px;color:#fff;text-decoration:none;isolation:isolate;box-shadow:0 34px 60px -34px var(--glow);transition:transform .3s cubic-bezier(.2,.9,.25,1.2)}
+.ct:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.24) 1.4px,transparent 1.9px);background-size:16px 16px;-webkit-mask:linear-gradient(115deg,transparent 35%,#000 85%);mask:linear-gradient(115deg,transparent 35%,#000 85%)}
+.ct:after{content:"";position:absolute;right:6%;bottom:-6%;width:46%;aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 65%)}
+.ct.sk{background:linear-gradient(135deg,#0b0b0c 0%,#3a0006 42%,#e3000f 100%);--glow:rgba(227,0,15,.6)}
+.ct.wa{background:linear-gradient(135deg,#063d22 0%,#128c4a 55%,#25d366 100%);--glow:rgba(18,140,74,.6)}
+.ct .ctx{position:relative;z-index:2;max-width:56%}
+.ct .tag{display:inline-flex;align-items:center;gap:8px;font-family:"Geist Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:999px}
+.ct .tag svg{width:15px;height:15px}
+.ct strong{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(30px,3.3vw,38px);line-height:.95;margin:14px 0 8px;text-wrap:balance}
+.ct .t{display:block;font-size:15px;line-height:1.45;color:rgba(255,255,255,.92)}
+.ct .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;background:#fff;font-weight:800;padding:0 18px;border-radius:999px;font-size:15px;white-space:nowrap;box-shadow:0 10px 22px -10px rgba(0,0,0,.45)}
+.ct.sk .go{color:var(--r)}.ct.wa .go{color:#0a5c31}
+.ct .go svg{width:16px;height:16px;transition:transform .25s}
+.ct .who{position:absolute;right:-8px;bottom:0;height:calc(100% + 74px);width:auto;max-width:46%;object-fit:contain;object-position:bottom right;z-index:1;filter:drop-shadow(0 16px 16px rgba(0,0,0,.32));transform-origin:bottom center;transition:transform .4s cubic-bezier(.2,.9,.25,1.3)}
+.ct:hover{transform:translateY(-4px)}.ct:hover .who{transform:rotate(-4deg) scale(1.05)}.ct:hover .go svg{transform:translateX(4px)}
+.band{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:40px;padding:16px 18px;border-radius:18px;background:var(--ink);color:#fff}
+.band p{margin:0;flex:1 1 260px;font-size:16px}
+.band p b{color:var(--r2)}
+.band a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-weight:800;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.band a.s{background:var(--r);color:#fff}.band a.v{background:#25d366;color:#063d22}
+/* illustrations */
+.shd{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:20px;align-items:end}
+.ill{position:relative;justify-self:center;width:min(100%,240px)}
+.ill:before{content:"";position:absolute;left:8%;right:8%;bottom:3%;aspect-ratio:1;border-radius:50%;background:var(--c,var(--rs));border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.ill img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgba(60,0,6,.22))}
+html.js .pop{opacity:0;transform:translateY(18px) scale(.9) rotate(-4deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1.25)}
+html.js .pop.in{opacity:1;transform:none}
+.pop.in img{animation:bob 4.5s ease-in-out .7s infinite}
+.intro{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:24px;align-items:center}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sp{padding:18px 18px 16px;border-top:4px solid var(--r)}
+.sp .big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(34px,4vw,46px);line-height:1;text-transform:uppercase;white-space:nowrap}
+.sp p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.45}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+/* calc */
+.calc{padding:clamp(20px,3vw,32px);margin-top:22px}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ctl label{display:block;font-weight:700;font-size:15px}
+.ctl output{float:right;color:var(--r);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--r);height:44px;margin:0}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.res>div{border-radius:16px;padding:16px 18px;background:var(--rs)}
+.res>div.sd{background:#f2f2f4}
+.res .n{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(42px,5vw,58px);line-height:1;white-space:nowrap}
+.res .u{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--r);transition:width .3s}
+.save{margin-top:16px;font-size:16px}
+.save b{color:var(--r);white-space:nowrap}
+/* tests */
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.flt button{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);font-size:14.5px;font-weight:700}
+.flt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.flt button span{font-family:"Geist Mono",monospace;font-size:12px;color:var(--r);margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.tc{padding:10px 10px 16px;display:flex;flex-direction:column}
+.tc.wide{grid-column:1/-1}
+.tc[hidden]{display:none}
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid .lb{position:absolute;top:10px;left:10px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(11,11,12,.78);color:#fff;font-family:"Geist Mono",monospace;letter-spacing:.06em}
+.vid .lb i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--r);margin-right:6px}
+.vid .pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.vid .pp svg{width:18px;height:18px}
+.tc .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 6px 0}
+.tc .hd h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:28px;margin:0;line-height:1}
+.tc .hd .mono{font-size:11.5px}
+.tc p.d{padding:6px 6px 0;margin:0;font-size:15px;color:var(--mute);line-height:1.5}
+.tc .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 6px 0}
+.chips span{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.06em;padding:4px 9px;border-radius:8px;background:var(--rs);color:var(--r);font-weight:600}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--r);color:#fff;border-color:var(--r)}
+.btn.pri:hover{background:#c4000d;border-color:#c4000d}
+.btn svg{width:16px;height:16px}
+details{padding:0 6px}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;font-size:15px}
+.nchar{font-weight:500;color:var(--mute);font-size:13.5px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--r);color:var(--r);font-weight:800}
+details[open] summary:before{content:"−"}
+pre{margin:6px 0 0;padding:16px;border-radius:14px;background:#0b0b0c;color:#f1eef0;font:13px/1.6 "Geist Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto}
+.refn{margin-top:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-size:15px}
+.refn img{width:120px;border-radius:10px;flex:none;border:1px solid var(--line)}
+/* anatomy */
+.ana{margin-top:20px;padding:clamp(18px,3vw,26px)}
+.ana .tx{font:15px/1.9 "Geist Mono",monospace;margin:0}
+.ana .tx span{border-radius:6px;padding:2px 3px;transition:background .2s,box-shadow .2s;cursor:default}
+.ana .tx span.on{box-shadow:0 0 0 2px var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.leg button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid transparent;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.leg button i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink)}
+.leg button[aria-pressed=true]{border-color:var(--ink)}
+.ana .exp{margin-top:14px;padding:14px 16px;border-radius:14px;background:#f6f5f7;font-size:15.5px;min-height:3.2em}
+.ana .exp b{color:var(--r)}
+.k1{background:#ffd9dc}.k2{background:#ffe9b8}.k3{background:#d9ecff}.k4{background:#ffd2ef}.k5{background:#d6f5e3}.k6{background:#e8e2ff}.k7{background:#e6e6e6}
+/* builder */
+.bld{padding:clamp(18px,3vw,28px);margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px}
+.f{margin-bottom:16px}
+.f label,.f .lab{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.f textarea,.f select,.f input[type=text]{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);min-height:44px}
+.f textarea{min-height:74px;resize:vertical}
+.f textarea:focus,.f select:focus{border-color:var(--ink);outline:none}
+.tg{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--r)}
+.out{display:flex;flex-direction:column}
+.out pre{flex:1;max-height:640px;margin:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.f output{float:right;color:var(--r);font-weight:800}
+/* settings */
+.set{margin-top:20px;overflow:hidden}
+.set table{width:100%;border-collapse:collapse;font-size:15.5px}
+.set th,.set td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.set tr:last-child td{border-bottom:0}
+.set th{font-size:12px;font-family:"Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff;font-weight:500;background:var(--ink)}
+.set td:nth-child(2){font-weight:800;color:var(--r);white-space:nowrap}
+.hfh{display:inline-flex;align-items:center;gap:10px;margin-top:6px}
+.hfh img{height:26px;width:auto}
+/* filtre */
+.blk{margin-top:20px;display:grid;gap:12px}
+.blk .card{padding:18px 20px}
+.bad{display:inline;background:#0b0b0c;color:#fff;padding:2px 8px;border-radius:6px;font-family:"Geist Mono",monospace;font-size:14px}
+.good{display:inline;background:var(--rs);color:var(--r);padding:2px 8px;border-radius:6px;font-family:"Geist Mono",monospace;font-size:14px;font-weight:600}
+.scan{margin-top:14px;padding:clamp(18px,3vw,24px)}
+.scan textarea{width:100%;min-height:110px;font:14px/1.6 "Geist Mono",monospace;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fafafa;resize:vertical}
+.scan .rs{margin-top:12px;font-size:15.5px;padding:12px 14px;border-radius:12px;background:#f2fbf5;color:#0a5c31;font-weight:600}
+.scan .rs.ko{background:var(--rs);color:#9b000a}
+.scan .rs ul{margin:6px 0 0;padding-left:20px;font-weight:500}
+/* chooser */
+.ch{padding:clamp(18px,3vw,28px);margin-top:22px}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.needs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;font-weight:600}
+.needs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.verd{margin-top:18px;padding:18px;border-radius:16px;background:var(--rs);display:flex;gap:16px;align-items:center}
+.verd .lg{flex:none;width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;border:1px solid var(--line)}
+.verd .lg img{max-width:40px;max-height:40px}
+.verd .bs{font-size:clamp(30px,3.6vw,40px);color:var(--r);line-height:1}
+.verd p{margin:6px 0 0;font-size:15.5px}
+/* rules */
+.rules{counter-reset:r;display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.rules li{counter-increment:r;position:relative;padding:18px 18px 16px 74px}
+.rules li:before{content:counter(r);position:absolute;left:18px;top:14px;width:40px;height:40px;border-radius:10px;background:var(--r);color:#fff;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:26px;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.rules p{margin:4px 0 0;font-size:15.5px;color:var(--mute);line-height:1.5}
+.five{margin-top:20px;padding:22px 24px}
+.five ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.five li{padding-left:4px}
+.chk{display:grid;gap:2px;margin-top:6px}
+.chk label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--r);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.prog{height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:var(--r);width:0;transition:width .3s}
+.sig{padding:64px 0 36px;text-align:center}
+.sig .serif{font-size:clamp(32px,4vw,44px)}
+footer{padding:0 0 48px;font-size:13px;color:var(--mute);text-align:center}
+/* barre fixe */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,12,.94);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .35s ease}
+.dock.on{transform:none}
+.dock a{flex:1 1 0;max-width:300px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.dock a.s{background:var(--r);color:#fff}.dock a.v{background:#25d366;color:#063d22}
+.dock svg{width:18px;height:18px;flex:none}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;transition:.25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px) and (min-width:861px){.star{right:-6px;width:clamp(190px,21vw,230px)}.htxt .lead{max-width:calc(100% - 220px)}}
+@media(max-width:860px){.htxt .lead{max-width:none}.hero{padding-bottom:20px;grid-template-columns:minmax(0,1fr)}.star{position:relative;right:auto;bottom:auto;width:210px;margin:10px auto -10px}.cta{grid-template-columns:minmax(0,1fr);gap:84px}.shd,.intro{grid-template-columns:minmax(0,1fr) 150px}.ill{width:150px}.reel{max-width:330px;margin:0 auto;transform:none}.bld{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.star{width:190px}.get,.cta,.ctl,.res{grid-template-columns:minmax(0,1fr)}.cta{gap:100px;margin-top:108px}.ct{min-height:0;padding-top:112px}.ct .ctx{max-width:none}.ct .who{top:-74px;bottom:auto;right:8px;height:180px;max-width:none}.shd{grid-template-columns:minmax(0,1fr) 104px;gap:10px}.ill{width:104px}.intro{grid-template-columns:minmax(0,1fr)}.intro .ill{width:170px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.set thead{display:none}.set tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.set tr:last-child{border-bottom:0}.set td{border:0;padding:2px 0}.set td:nth-child(2){text-align:right}.set td:nth-child(3){grid-column:1/-1;color:var(--mute);font-size:14.5px;line-height:1.45;margin-top:2px}.sp .big{font-size:30px}.dock a{font-size:14px}.refn{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html.js .pop{opacity:1;transform:none}}
+</style></head><body>
+<div class="w">
+<div class="top"><img src="../_assets/cerega_tex/avatar.jpg" alt="Cerega"><div><b>Cerega</b><span class="mono">Créateur IA · CKRÉ</span></div><span class="fx"></span><span class="pill"><i></i>Guide · nov. 2026</span></div>
+
+<header class="hero">
+ <div class="htxt">
+  <div class="mono kick">Guide complet · <img src="media/brand/sandai_ink.png" alt="Sand.ai"> × <img src="media/brand/hf_word_ink.png" alt="Higgsfield"></div>
+  <h1><span class="serif s1">Le guide</span><span class="mg" data-t="MAGI-2"><span>MAGI-2</span></span><span class="s3"><b>7</b> prompts · réglages · prix</span></h1>
+  <p class="lead">Le nouveau modèle vidéo de Sand.ai est sur Higgsfield : <b>1080p natif, de 4 à 30 s, son natif</b>, et <b>6,4 fois moins cher que Seedance 2.5</b> en 1080p. Voici mes 7 tests avec leurs prompts complets, mes réglages, ce qui fait bloquer une génération, et un constructeur pour écrire les tiens.</p>
+  <div class="star pop"><svg class="burst" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100.0,0.0 114.4,27.4 138.3,7.6 141.1,38.5 170.7,29.3 161.5,58.9 192.4,61.7 172.6,85.6 200.0,100.0 172.6,114.4 192.4,138.3 161.5,141.1 170.7,170.7 141.1,161.5 138.3,192.4 114.4,172.6 100.0,200.0 85.6,172.6 61.7,192.4 58.9,161.5 29.3,170.7 38.5,141.1 7.6,138.3 27.4,114.4 0.0,100.0 27.4,85.6 7.6,61.7 38.5,58.9 29.3,29.3 58.9,38.5 61.7,7.6 85.6,27.4" fill="#e3000f" stroke="#0b0b0c" stroke-width="3"/></svg><img src="../_assets/cerega_tex/01_hero.webp" alt="Cerega en cartoon, qui ajuste ses lunettes"></div>
+ </div>
+ <div class="reel"><video id="reel" src="media/magi2_reel.mp4" poster="media/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Activer le son</span></button></div>
+</header>
+
+<nav class="nav" aria-label="Sommaire"><a href="#essentiel">L'essentiel</a><a href="#prix">Le prix</a><a href="#tests">Mes 7 tests</a><a href="#recette">La recette</a><a href="#constructeur">Constructeur</a><a href="#reglages">Réglages</a><a href="#filtre">Génération refusée</a><a href="#choisir">MAGI-2 ou Seedance</a><a href="#regles">Les 5 règles</a></nav>
+
+<div class="intro"><div class="r">
+ <div class="get">
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Mes 7 prompts complets, en réaliste, en 3D et en 2D, prêts à copier</div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Le vrai prix face à Seedance 2.5, avec un calculateur</div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>Ma recette de prompt, décortiquée bloc par bloc</div>
+  <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Un constructeur et un détecteur de mots qui bloquent</div>
+ </div>
+ <div class="bio card"><img src="../_assets/cerega_tex/avatar.jpg" alt=""><div><b>Sergey · Cerega</b>, cofondateur de CKRÉ. Je teste les nouveaux outils IA dès leur sortie et je te donne ce qui marche vraiment : mes prompts, mes réglages, mes résultats.</div></div>
+</div><div class="ill pop" style="--c:#ffd9dc"><img src="../_assets/cerega_tex/13_pouces.webp" alt="" loading="lazy"></div></div>
+
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Apprends le filmmaking IA avec nous</strong><span class="t">Notre école en ligne : cours, lives, exercices et concours, avec plus de 150 membres.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="../_assets/cerega_tex/02_diplome.webp" alt="" loading="lazy"></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Rejoins le canal WhatsApp</strong><span class="t">Plus de 400 créateurs IA qui progressent en créant ensemble, et toutes les ressources au même endroit.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="../_assets/cerega_tex/03_smartphone.webp" alt="" loading="lazy"></a>
+</div>
+
+<section id="essentiel"><div class="r">
+ <div class="mono num"><b>01</b>L'essentiel</div>
+ <h2 class="bs">MAGI-2 en 30 secondes<span class="sub">Ce que le modèle sait faire</span></h2>
+ <p>MAGI-2 vient de Sand.ai. Sur Higgsfield, il génère l'image et le son en une seule passe, à partir d'un texte, d'une première image (et d'une dernière), ou de références images, vidéos et audios.</p>
+</div>
+ <div class="specs">
+  <div class="card sp"><div class="big">1080p</div><p>Natif, et c'est la seule résolution proposée.</p></div>
+  <div class="card sp"><div class="big">4 → 30 s</div><p>Par génération, à la seconde près.</p></div>
+  <div class="card sp"><div class="big">20 réf.</div><p>10 images, 5 vidéos et 5 audios, de 2 à 30 s chacun et 30 s au total.</p></div>
+  <div class="card sp"><div class="big">Son natif</div><p>Activé par défaut : bruitages, ambiance et voix générés avec l'image.</p></div>
+  <div class="card sp"><div class="big">6 formats</div><p>21:9, 16:9, 4:3, 1:1, 3:4 et 9:16 pour les Reels.</p></div>
+  <div class="card sp"><div class="big">1re + der.</div><p>Tu peux fixer la première image, et la dernière avec elle.</p></div>
+ </div>
+</section>
+
+<section id="prix"><div class="shd"><div class="r">
+ <div class="mono num"><b>02</b>Le prix</div>
+ <h2 class="bs">25 crédits contre 160<span class="sub">Calcule ce que tu économises</span></h2>
+ <p>Sur Higgsfield, MAGI-2 coûte 2,5 crédits par seconde en 1080p : 25 crédits pour 10 secondes. Seedance 2.5 en 1080p, c'est 160 crédits pour les mêmes 10 secondes, soit 6,4 fois plus. Bouge les curseurs pour voir ce que ça change sur ton rythme de publication.</p>
+</div><div class="ill pop" style="--c:#ffe9b8"><img src="../_assets/cerega_tex/12_pieces.webp" alt="" loading="lazy"></div></div>
+ <div class="card calc">
+  <div class="ctl">
+   <div><label for="cd">Durée d'une vidéo <output id="cdv">10 s</output></label><input type="range" id="cd" min="4" max="30" value="10"></div>
+   <div><label for="cn">Vidéos générées par semaine <output id="cnv">4</output></label><input type="range" id="cn" min="1" max="30" value="4"></div>
+  </div>
+  <div class="res">
+   <div><div class="mono">MAGI-2 · 1080p</div><div class="n" id="cm">25</div><div class="u">crédits la vidéo · <b id="cmm">400</b> crédits sur 4 semaines</div><div class="bar"><i id="bm" style="width:15.6%"></i></div></div>
+   <div class="sd"><div class="mono">Seedance 2.5 · 1080p</div><div class="n" id="cs">160</div><div class="u">crédits la vidéo · <b id="csm">2 560</b> crédits sur 4 semaines</div><div class="bar"><i style="width:100%;background:var(--ink)"></i></div></div>
+  </div>
+  <p class="save">Sur 4 semaines, tu gardes <b id="csave">2 160 crédits</b> en passant sur MAGI-2.</p>
+ </div>
+ <p class="note r">Tarifs Higgsfield relevés le 26 novembre 2026. Seedance 2.5 descend en 720p ou 480p pour moins cher, mais tu perds la définition que MAGI-2 te donne en natif.</p>
+</section>
+
+<section id="tests"><div class="shd"><div class="r">
+ <div class="mono num"><b>03</b>Mes 7 tests</div>
+ <h2 class="bs">Réaliste, 3D, 2D<span class="sub">Les prompts exacts, à copier</span></h2>
+ <p>Mes sept générations de la vidéo, avec le prompt exact de chacune. Dans tous, <b>@Image1</b> est la planche de mon personnage : remplace-la par la planche du tien. Filtre par rendu, lance la vidéo, copie le prompt.</p>
+</div><div class="ill pop" style="--c:#ffd9dc"><img src="../_assets/cerega_tex/10_dunk.webp" alt="" loading="lazy"></div></div>
+ <div class="flt" id="flt" role="group" aria-label="Filtrer les tests"><button data-f="all" aria-pressed="true">Tous<span>7</span></button><button data-f="real" aria-pressed="false">Réaliste<span>2</span></button><button data-f="p3d" aria-pressed="false">3D peinte<span>4</span></button><button data-f="d2" aria-pressed="false">2D<span>1</span></button></div>
+ <div class="grid" id="grid"></div>
+ <div class="card refn r"><img src="media/planche.jpg" alt="Planche de personnage de Cerega en 2D, face, profil, dos et gros plan" loading="lazy"><div><b>Une planche, c'est quoi ?</b> Une seule image de ton perso sous plusieurs angles (face, profil, dos, gros plan) sur fond neutre. Tu la mets en référence : MAGI-2 garde le visage, la tenue et les accessoires d'un plan à l'autre. Celle-ci est la planche du test 7.</div></div>
+</section>
+
+<div class="band"><p>Tu veux apprendre à sortir des plans comme ça, <b>de A à Z</b> ?</p><a class="s" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener">Rejoindre le Skool</a><a class="v" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener">Canal WhatsApp</a></div>
+
+<section id="recette"><div class="shd"><div class="r">
+ <div class="mono num"><b>04</b>La recette</div>
+ <h2 class="bs">Un prompt en 7 blocs<span class="sub">Toujours dans le même ordre</span></h2>
+ <p>Mes prompts de 6 secondes tiennent en un paragraphe, mais ils suivent toujours le même ordre. Clique sur un bloc pour voir où il se trouve dans mon prompt de l'explosion, et pourquoi il est là.</p>
+</div><div class="ill pop" style="--c:#d9ecff"><img src="../_assets/cerega_tex/09_prof.webp" alt="" loading="lazy"></div></div>
+ <div class="card ana r">
+  <p class="tx" id="anaTx"></p>
+  <div class="leg" id="anaLeg"></div>
+  <div class="exp" id="anaExp" aria-live="polite">Clique sur un bloc.</div>
+ </div>
+</section>
+
+<section id="constructeur"><div class="shd"><div class="r">
+ <div class="mono num"><b>05</b>Constructeur</div>
+ <h2 class="bs">Écris ton prompt<span class="sub">Remplis les blocs, le prompt se monte tout seul</span></h2>
+ <p>Choisis le rendu, décris ton lieu et ton action, choisis un mouvement de caméra : le prompt se construit dans l'ordre de ma recette. Écris tes champs en anglais, comme dans mes prompts.</p>
+</div><div class="ill pop" style="--c:#e8e2ff"><img src="../_assets/cerega_tex/08_laptop.webp" alt="" loading="lazy"></div></div>
+ <div class="card bld">
+  <div>
+   <div class="f"><label for="bLook">Rendu</label><select id="bLook"><option value="real">Live-action photoréaliste (ARRI)</option><option value="p3d">3D peinte, texture pinceau</option><option value="d2">2D illustrée, grain</option></select></div>
+   <div class="f"><label class="tg"><input type="checkbox" id="bChar" checked> J'ai une planche personnage (@Image1)</label></div>
+   <div class="f"><label for="bTraits">Ses 4 ou 5 traits signature</label><input type="text" id="bTraits" value="blonde man-bun, black sunglasses, red tracksuit with white stripes, silver rings"><small style="color:var(--mute);font-size:13px">Ce qui doit rester identique : coiffure, lunettes, tenue, accessoires.</small></div>
+   <div class="f"><label for="bPlace">Lieu et moment</label><textarea id="bPlace">On a rooftop in Marseille at sunset, the sea glowing behind him</textarea></div>
+   <div class="f"><label for="bAct">L'action (une seule, forte)</label><textarea id="bAct">he skateboards off the edge of a ramp and lands a perfect kickflip in slow motion</textarea></div>
+   <div class="f"><label for="bCam">Caméra</label><select id="bCam"><option value="orbit">Caméra portée qui tourne autour de lui</option><option value="chase">Caméra de poursuite, flou de vitesse</option><option value="swoop">Contre-plongée qui monte avec lui</option><option value="slow">Lente orbite, flare de soleil</option><option value="crash">Crash zoom d'ouverture</option></select></div>
+   <div class="f"><label for="bSound">Le son</label><input type="text" id="bSound" value="wheels on concrete, wind, seagulls"></div>
+   <div class="f"><label for="bDur">Durée <output id="bDurV">6 s · 15 crédits</output></label><input type="range" id="bDur" min="4" max="30" value="6"></div>
+  </div>
+  <div class="out"><div class="oh"><span class="mono" id="bCount"></span><button class="btn pri" id="bCopy">Copier le prompt</button></div><pre id="bOut"></pre></div>
+ </div>
+</section>
+
+<section id="reglages"><div class="shd"><div class="r">
+ <div class="mono num"><b>06</b>Réglages</div>
+ <h2 class="bs">Mes réglages<span class="sub">Ce que je touche, ce que je laisse</span></h2>
+ <div class="hfh"><img src="media/brand/hf_icon.png" alt=""><img src="media/brand/hf_word_ink.png" alt="Higgsfield"></div>
+</div><div class="ill pop" style="--c:#d6f5e3"><img src="../_assets/cerega_tex/06_loupe.webp" alt="" loading="lazy"></div></div>
+ <div class="card set r"><table>
+  <thead><tr><th>Réglage</th><th>Ma valeur</th><th>Pourquoi</th></tr></thead>
+  <tbody>
+   <tr><td>Modèle</td><td>MAGI-2</td><td>Dans la liste des modèles vidéo de Higgsfield.</td></tr>
+   <tr><td>Résolution</td><td>1080p</td><td>C'est la seule disponible, et c'est déjà du natif.</td></tr>
+   <tr><td>Durée</td><td>6 s ou 10 s</td><td>6 s pour un plan avec une action, 10 s pour une séquence horodatée comme le test 7.</td></tr>
+   <tr><td>Format</td><td>16:9</td><td>Pour mes tests ; 9:16 si tu sors directement un Reel.</td></tr>
+   <tr><td>Son</td><td>Activé</td><td>Tu récupères les bruitages synchronisés ; la musique se met au montage.</td></tr>
+   <tr><td>Enhance prompt</td><td>Désactivé</td><td>Sinon le modèle réécrit ton prompt, et ta recette part avec.</td></tr>
+   <tr><td>Références</td><td>Ma planche</td><td>En image de référence. La première image fixe ne se combine pas avec des références.</td></tr>
+   <tr><td>Seed</td><td>Notée</td><td>Garde la seed d'un bon résultat pour le relancer en ne changeant qu'un détail.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="filtre"><div class="shd"><div class="r">
+ <div class="mono num"><b>07</b>Génération refusée</div>
+ <h2 class="bs">Le piège du filtre<span class="sub">Ce qui m'a coûté trois essais</span></h2>
+ <p>Pour le test 7, MAGI-2 m'a refusé la génération trois fois de suite avec un message « contenu inapproprié ». Ni l'image, ni le feu, ni la longueur du prompt n'étaient en cause : c'était <span class="bad">between the legs</span>, mon dribble entre les jambes. Le filtre lit l'expression hors contexte. Remplacée par <span class="good">crossovers</span>, la génération est passée du premier coup.</p>
+</div><div class="ill pop" style="--c:#ffd9dc"><img src="../_assets/cerega_tex/05_machoire.webp" alt="" loading="lazy"></div></div>
+ <div class="blk r">
+  <div class="card"><h3>Comment j'ai trouvé</h3><p style="margin:0;color:var(--mute)">J'ai lancé ma planche avec un prompt ultra neutre de 4 s : passé. Donc l'image n'y était pour rien. Puis j'ai relancé le prompt complet en retirant une seule expression : passé. C'est la méthode : on isole, une chose à la fois.</p></div>
+ </div>
+ <div class="card scan r">
+  <label for="scanIn" style="font-weight:700;display:block;margin-bottom:8px">Colle ton prompt, je repère les expressions à risque</label>
+  <textarea id="scanIn" placeholder="Colle ton prompt ici…"></textarea>
+  <div class="rs" id="scanOut" aria-live="polite">Rien à signaler pour l'instant.</div>
+ </div>
+</section>
+
+<section id="choisir"><div class="r">
+ <div class="mono num"><b>08</b>MAGI-2 ou Seedance</div>
+ <h2 class="bs">Lequel pour ton projet ?<span class="sub">Coche ce dont tu as besoin</span></h2>
+ <p>Seedance 2.5 garde l'avantage sur certains points, à commencer par les références. Coche tes besoins, je te dis lequel prendre.</p>
+</div>
+ <div class="card ch">
+  <div class="needs" id="needs">
+   <button data-n="hd" aria-pressed="true">Du 1080p au meilleur prix</button>
+   <button data-n="long" aria-pressed="false">Des plans jusqu'à 30 s avec le son</button>
+   <button data-n="styles" aria-pressed="false">Du réaliste, de la 3D et de la 2D</button>
+   <button data-n="4k" aria-pressed="false">Du 4K</button>
+   <button data-n="refs" aria-pressed="false">Plus de 10 images de référence</button>
+   <button data-n="edit" aria-pressed="false">Modifier ou prolonger une vidéo existante</button>
+  </div>
+  <div class="verd" aria-live="polite"><div class="lg"><img id="vLogo" src="media/brand/sandai_mark_ink.png" alt=""></div><div><div class="bs" id="vName">MAGI-2</div><p id="vWhy"></p></div></div>
+ </div>
+</section>
+
+<section id="regles"><div class="shd"><div class="r">
+ <div class="mono num"><b>09</b>Les 5 règles</div>
+ <h2 class="bs">Ce qui fait la différence<span class="sub">À garder en tête à chaque prompt</span></h2>
+</div><div class="ill pop" style="--c:#ffe9b8"><img src="../_assets/cerega_tex/07_clap.webp" alt="" loading="lazy"></div></div>
+ <ol class="rules r">
+  <li class="card"><h3>Annonce le rendu dès les premiers mots</h3><p>« PHOTOREALISTIC CINEMATIC live-action, ARRI Alexa » ou « 3D RENDER, painterly ». Le modèle fixe le style sur le début du prompt.</p></li>
+  <li class="card"><h3>Cite ta planche, rappelle 4 ou 5 traits</h3><p>Le perso vient de @Image1 : ne le redécris pas en entier, rappelle juste ce qui doit rester identique (coiffure, lunettes, tenue, bagues).</p></li>
+  <li class="card"><h3>Une action forte par plan de 6 s</h3><p>Un geste lisible, une conséquence spectaculaire. Pour enchaîner plusieurs temps, passe à 10 s et horodate chaque moment.</p></li>
+  <li class="card"><h3>Dis toujours comment bouge la caméra</h3><p>Caméra portée qui tourne, jet-ski qui suit, contre-plongée qui monte : jamais un plan fixe, sinon le plan paraît long.</p></li>
+  <li class="card"><h3>Finis par le son et les garde-fous</h3><p>La liste des sons, puis « No text, no logos ». Et relis ton prompt hors contexte : une expression ambiguë suffit à faire refuser la génération.</p></li>
+ </ol>
+ <div class="five card r"><div class="mono" style="margin-bottom:10px">La méthode en cinq lignes</div><ol>
+  <li>Prépare la planche de ton perso.</li>
+  <li>Écris dans l'ordre : rendu, perso, lieu, action, caméra, son, garde-fous.</li>
+  <li>Sur Higgsfield : MAGI-2, 6 s (ou 10 s), 16:9 ou 9:16, son activé, enhance désactivé.</li>
+  <li>Génération refusée ? Cherche l'expression ambiguë, une chose à la fois.</li>
+  <li>Garde la seed des bons résultats et ne change qu'un détail.</li>
+ </ol></div>
+ <div class="five card r"><div class="mono" style="margin-bottom:4px">Ta checklist avant de lancer</div><div class="chk" id="chk">
+  <label><input type="checkbox"><span>Le rendu est écrit en premier</span></label>
+  <label><input type="checkbox"><span>@Image1 est citée avec ses traits signature</span></label>
+  <label><input type="checkbox"><span>Une seule action forte (ou des temps horodatés en 10 s)</span></label>
+  <label><input type="checkbox"><span>Le mouvement de caméra est écrit</span></label>
+  <label><input type="checkbox"><span>Les sons et « No text, no logos » sont à la fin</span></label>
+  <label><input type="checkbox"><span>Enhance prompt désactivé</span></label>
+ </div><div class="prog"><i id="chkP"></i></div></div>
+</section>
+
+<div class="cta">
+ <a class="ct sk" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>L'école</span><strong>Le guide t'a servi ? La suite est ici</strong><span class="t">Des cours de A à Z, des lives et des concours pour sortir tes propres films IA.</span><span class="go">Rejoindre le Skool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="../_assets/cerega_tex/04_megaphone.webp" alt="" loading="lazy"></a>
+ <a class="ct wa" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><div class="ctx"><span class="tag"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>La communauté</span><strong>Toutes les ressources au même endroit</strong><span class="t">Les guides, les prompts et les nouveautés partagés avec plus de 400 créateurs IA.</span><span class="go">Rejoindre le canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div><img class="who" src="../_assets/cerega_tex/14_pointe_bas.webp" alt="" loading="lazy"></a>
+</div>
+
+<div class="sig"><div class="serif">Sergey Likharyev</div><div class="mono" style="margin-top:6px">CERËGA · CKRÉ · 2026</div></div>
+<footer>Specs et tarifs relevés sur Higgsfield le 26 novembre 2026.</footer>
+</div>
+
+<div class="dock" id="dock"><a class="s" href="https://www.skool.com/formation-ia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>Rejoindre le Skool</a><a class="v" href="https://chat.whatsapp.com/BBF6IarQ6EIJTpxFCDZwci" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>Canal WhatsApp</a></div>
+<div class="toast" id="toast">Copié ✓</div>
+
+<script>
+{
+document.documentElement.classList.add("js");
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=v=>v.toLocaleString("fr-FR",{maximumFractionDigits:1});
+const toast=$("#toast");
+async function copyText(t,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}
+  const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent=ok?"Copié ✓":"Sélectionne le texte";setTimeout(()=>{btn.textContent=o},1800);
+  if(ok){toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),1400)}
+}
+/* son du Reel */
+const hv=$("#reel"),sb=$("#snd");
+sb.addEventListener("click",()=>{hv.muted=!hv.muted;if(!hv.muted){hv.currentTime=0;hv.play().catch(()=>{})}$("span",sb).textContent=hv.muted?"Activer le son":"Couper le son";sb.setAttribute("aria-pressed",String(!hv.muted))});
+/* barre fixe */
+const dock=$("#dock"),hero=$(".hero");
+new IntersectionObserver(es=>{for(const e of es)dock.classList.toggle("on",!e.isIntersecting)},{threshold:0}).observe(hero);
+/* tests */
+const T=[{"title": "Salle de boxe", "look": "3D peinte", "cat": "p3d", "meta": "6 s · 1080p · 15 crédits", "desc": "Rendu 3D avec une texture pinceau. La poussière dans les faisceaux de lumière et la sueur au ralenti font tout le plan.", "chips": ["RENDU 3D PEINT", "@IMAGE1", "CAMÉRA PORTÉE", "SON"], "prompt": "Cinematic shot. The character from @Image1, exactly as designed: 3D render with 2D brush-painting texture finish, strawberry-blonde man-bun, opaque black angular sunglasses, red tracksuit with white stripes, chunky silver rings. In an old boxing gym, he throws fast punches into a heavy bag, dust floating in hard beams of light from high windows, sweat flying in slow motion. Handheld camera circling him, shallow depth of field. Sound: punches, chains creaking, breathing. No text."}, {"title": "Paris au coucher du soleil", "look": "3D peinte", "cat": "p3d", "meta": "6 s · 1080p · 15 crédits", "desc": "Un gros plan à l'heure dorée : il baisse ses lunettes, la tour Eiffel floue au loin. Le genre de plan qui fait un hook.", "chips": ["GROS PLAN", "@IMAGE1", "ORBITE LENTE", "FLARE"], "prompt": "Cinematic close-up. The character from @Image1, exactly as designed: 3D render with 2D brush-painting texture finish, strawberry-blonde man-bun, reddish-blonde stubble, opaque black angular sunglasses, red tracksuit with white stripes, chunky silver rings. On a Paris rooftop at golden hour, he slowly lowers his sunglasses and looks into the lens with a confident half smile, Eiffel Tower blurred far behind. Slow orbiting camera, warm sun flare. Sound: soft wind, distant city. No text."}, {"title": "Dunk dans une arène", "look": "3D peinte", "cat": "p3d", "meta": "6 s · 1080p · 15 crédits", "desc": "Le dunk devant une salle pleine : ralenti en l'air, puis retour au temps réel pile sur le smash.", "chips": ["RALENTI", "SPEED RAMP", "CONTRE-PLONGÉE", "FOULE"], "prompt": "3D RENDER, painterly 3D animated film look with 2D brush-painting texture. The character from @Image1 exactly as designed (strawberry-blonde man-bun, opaque black angular sunglasses, red tracksuit with white stripes, chunky silver rings). In a packed professional basketball arena, he sprints from the three-point line, leaps impossibly high in slow motion, tracksuit flapping, and smashes a thunderous one-hand dunk, the rim shaking, crowd exploding, camera flashes everywhere, confetti. Dynamic low-angle camera swooping up with him, then speed ramp back to real time on the slam. No logos, no team names, no text. Sound: crowd roar, sneaker squeaks, rim crash."}, {"title": "L'explosion", "look": "Live-action", "cat": "real", "meta": "6 s · 1080p · 15 crédits", "desc": "« A real man styled like » transforme mon perso cartoon en vrai acteur. Il marche vers la caméra, la voiture explose derrière lui, il ne se retourne pas.", "chips": ["LIVE-ACTION", "ARRI ALEXA", "RALENTI", "CONTRE-JOUR"], "prompt": "PHOTOREALISTIC CINEMATIC live-action, shot on ARRI Alexa, anamorphic lens, film grain, Hollywood action blockbuster. A real man styled like the character from @Image1 (strawberry-blonde man-bun, reddish stubble, opaque black angular sunglasses, red tracksuit with white stripes, open white collar shirt, silver rings) walks calmly toward the camera on a wet industrial street at night while a black sports car behind him explodes in a huge fireball, debris and sparks flying, shockwave shaking the camera, he does not look back. Slow motion, orange fire backlight, rim light on him. No text. Sound: massive explosion, debris, low cinematic boom."}, {"title": "La vague", "look": "Live-action", "cat": "real", "meta": "6 s · 1080p · 15 crédits", "desc": "Du surf dans un tube géant près de Biarritz, filmé depuis un jet-ski. L'eau et les embruns tiennent sur tout le plan.", "chips": ["LIVE-ACTION", "JET-SKI", "HEURE DORÉE", "RALENTI"], "prompt": "PHOTOREALISTIC CINEMATIC live-action, ARRI Alexa, film grain. A real man styled like the character from @Image1 (strawberry-blonde man-bun, opaque black angular sunglasses, red tracksuit with white stripes, silver rings) surfs inside a giant barrel wave on the Basque coast near Biarritz, spray everywhere, golden hour sun through the wave lip, he trails a hand in the water wall. Camera from a jet-ski chasing him, then he shoots out of the barrel in slow motion. No text. Sound: thundering wave, spray, wind."}, {"title": "Course-poursuite", "look": "3D peinte", "cat": "p3d", "meta": "6 s · 1080p · 15 crédits", "desc": "Un drift dans un carrefour plein de néons, puis le saut au ralenti au-dessus d'une voiture de police.", "chips": ["POURSUITE", "NÉONS", "FLOU DE VITESSE", "RALENTI"], "prompt": "3D RENDER, painterly 3D animated film look with 2D brush-painting texture. The character from @Image1 exactly as designed (strawberry-blonde man-bun, opaque black angular sunglasses, red tracksuit with white stripes, silver rings). High-speed chase: he drifts a red vintage sports car through a neon-lit Tokyo-style intersection at night, tires smoking, then jumps the car off a ramp in slow motion over a police car as sparks fly. Dynamic chase camera, motion blur, rain reflections. No logos, no text. Sound: engine roar, tire screech, sirens."}, {"title": "Dunk en dessin animé", "look": "2D", "cat": "d2", "wide": true, "meta": "10 s · plan-séquence · 25 crédits", "desc": "La seule séquence horodatée : dribble freestyle, course, la balle qui prend feu en l'air, dunk et réception. Faite avec la planche 2D juste en dessous.", "chips": ["2D GRAIN", "HORODATÉ", "CRASH ZOOM", "BALLE EN FEU"], "prompt": "Stylised 2D animated sports sequence, 16:9, in the exact illustration style and character design of @image1: simplified rounded volumes, soft gradient shading with a heavy fine grain texture, no outlines, matte look, warm palette of crimson red, cream and deep black.\n\nThe character from @image1 (red velvet tracksuit with white stripes, white shirt collar, black sunglasses, blond top-knot bun, short beard) plays street basketball alone on an outdoor court at golden hour: worn asphalt, white lines, red painted key, chain-link fence, brick walls, one hoop with a chain net on the right side.\n\n0-4s: he dribbles in a fast, playful freestyle style: quick crossovers, behind-the-back dribbles, spinning the ball on one finger, rolling it across his shoulders and catching it again. The camera opens with a fast zoom from a wide view down to a low angle, then circles quickly around him, staying low and following the ball.\n4-6s: he runs toward the hoop in three big strides and jumps high from the free-throw line, the camera tracking fast beside him.\n6-8s: in the air, the ball lights up with bright orange flames and glowing sparks. Low angle from under the hoop, a short slow-motion moment at the top of the jump.\n8-10s: back to full speed, he dunks the flaming ball through the hoop with one hand, the net swings, sparks and dust spread across the court, the camera rocks briefly then settles. He lands on his feet in a confident pose.\n\nHe keeps his sunglasses on and never looks at the camera. Single continuous shot, no cuts. One ball only, no other people, no text, no logos.\n\nSound: ball bounces on asphalt, shoe squeaks, quiet street ambience, a whoosh of flames, the dunk on the rim, chain net rattle. No music, no dialogue."}];
+const grid=$("#grid");
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+T.forEach((t,i)=>{
+  const el=document.createElement("article");el.className="card tc"+(t.wide?" wide":"");el.dataset.cat=t.cat;
+  el.innerHTML=`<div class="vid"><video src="media/t${i+1}.mp4" poster="media/t${i+1}_poster.jpg" muted loop playsinline preload="none"></video><span class="lb"><i></i>Test ${i+1} · ${t.look}</span><button class="pp" aria-label="Lecture">${PLAY}</button></div>
+  <div class="hd"><h3>${t.title}</h3><span class="mono">${t.meta}</span></div><p class="d">${t.desc}</p>
+  <div class="chips">${t.chips.map(c=>"<span>"+c+"</span>").join("")}</div>
+  <div class="act"><button class="btn pri" data-c>Copier le prompt</button></div>
+  <details><summary><span>Voir le prompt complet</span><span class="nchar">${t.prompt.length.toLocaleString("fr-FR")} caractères</span></summary><pre></pre></details>`;
+  $("pre",el).textContent=t.prompt;
+  $("[data-c]",el).addEventListener("click",e=>copyText(t.prompt,e.currentTarget));
+  const v=$("video",el),pp=$(".pp",el);
+  pp.addEventListener("click",()=>{el.dataset.user="1";if(v.paused){v.play().catch(()=>{})}else v.pause()});
+  v.addEventListener("play",()=>{pp.innerHTML=PAUSE;pp.setAttribute("aria-label","Pause")});v.addEventListener("pause",()=>{pp.innerHTML=PLAY;pp.setAttribute("aria-label","Lecture")});
+  grid.appendChild(el);
+});
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const vio=new IntersectionObserver(es=>{for(const e of es){const v=$("video",e.target);if(e.isIntersecting){if(!e.target.dataset.user&&!rm)v.play().catch(()=>{})}else v.pause()}},{threshold:.5});
+$$(".tc").forEach(c=>vio.observe(c));
+$$("#flt button").forEach(b=>b.addEventListener("click",()=>{$$("#flt button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const f=b.dataset.f;$$(".tc").forEach(c=>{c.hidden=!(f==="all"||c.dataset.cat===f)})}));
+/* apparition des persos */
+const pops=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");pops.unobserve(e.target)}},{threshold:.2});
+$$(".pop").forEach(x=>pops.observe(x));
+/* calculateur */
+const cd=$("#cd"),cn=$("#cn");
+function calc(){const d=+cd.value,n=+cn.value,m=2.5*d,s=16*d;$("#cdv").textContent=d+" s";$("#cnv").textContent=n;$("#cm").textContent=fmt(m);$("#cs").textContent=fmt(s);$("#cmm").textContent=fmt(m*n*4);$("#csm").textContent=fmt(s*n*4);$("#csave").textContent=fmt((s-m)*n*4)+" crédits";$("#bm").style.width=(m/s*100)+"%"}
+cd.addEventListener("input",calc);cn.addEventListener("input",calc);calc();
+/* recette décortiquée */
+const ANA=[["k1","Rendu","PHOTOREALISTIC CINEMATIC live-action, shot on ARRI Alexa, anamorphic lens, film grain, Hollywood action blockbuster.","Le style en premier : caméra, objectif, grain, genre. Le modèle se cale dessus pour tout le reste."],["k2","Perso","A real man styled like the character from @Image1 (strawberry-blonde man-bun, reddish stubble, opaque black angular sunglasses, red tracksuit with white stripes, open white collar shirt, silver rings)","La planche fait le gros du travail. Je rappelle juste les traits qui doivent rester identiques. En live-action, « a real man styled like » transforme mon perso cartoon en vrai acteur."],["k3","Lieu","walks calmly toward the camera on a wet industrial street at night","Où, et à quel moment. Une rue mouillée la nuit, c'est des reflets gratuits."],["k4","Action","while a black sports car behind him explodes in a huge fireball, debris and sparks flying, shockwave shaking the camera, he does not look back.","Une seule action, avec une conséquence spectaculaire et un détail de jeu (il ne se retourne pas)."],["k5","Caméra","Slow motion, orange fire backlight, rim light on him.","Le temps (ralenti) et la lumière : contre-jour de l'explosion, liseré sur lui. Jamais de lumière plate de face."],["k7","Garde-fous","No text.","Ce que je ne veux pas voir : texte, logos."],["k6","Son","Sound: massive explosion, debris, low cinematic boom.","La liste des sons dans l'ordre. MAGI-2 les génère avec l'image."]];
+const tx=$("#anaTx"),leg=$("#anaLeg"),ex=$("#anaExp");
+ANA.forEach(([k,n,t,w],i)=>{const s=document.createElement("span");s.className=k;s.textContent=t;s.dataset.i=i;tx.appendChild(s);tx.appendChild(document.createTextNode(" "));
+  const b=document.createElement("button");b.innerHTML=`<i class="${k}"></i>${n}`;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>sel(i));leg.appendChild(b);s.addEventListener("mouseenter",()=>sel(i))});
+function sel(i){$$("span",tx).forEach((s,j)=>s.classList.toggle("on",j===i));$$("button",leg).forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));ex.innerHTML="<b>"+ANA[i][1]+" · </b>"+ANA[i][3]}
+sel(0);
+/* constructeur */
+const LOOK={real:"PHOTOREALISTIC CINEMATIC live-action, shot on ARRI Alexa, anamorphic lens, film grain.",p3d:"3D RENDER, painterly 3D animated film look with 2D brush-painting texture.",d2:"Stylised 2D animation: simplified rounded volumes, soft gradient shading with a heavy fine grain texture, no outlines, matte look."};
+const CAM={orbit:"Handheld camera circling him, shallow depth of field.",chase:"Dynamic chase camera, motion blur.",swoop:"Dynamic low-angle camera swooping up with him, then speed ramp back to real time.",slow:"Slow orbiting camera, warm sun flare.",crash:"The camera opens with a fast crash zoom from a wide view down to a low angle, then keeps moving with him."};
+function build(){
+  const d=+$("#bDur").value,ch=$("#bChar").checked,look=$("#bLook").value;
+  $("#bDurV").textContent=d+" s · "+fmt(2.5*d)+" crédits";
+  const traits=$("#bTraits").value.trim(),place=$("#bPlace").value.trim()||"[place and moment]",act=$("#bAct").value.trim()||"[one strong action]",snd=$("#bSound").value.trim()||"[sounds]";
+  let who=ch?(look==="real"?"A real man styled like the character from @Image1":"The character from @Image1, exactly as designed"):"[Describe your character]";
+  if(ch&&traits)who+=" ("+traits+")";
+  const out=LOOK[look]+" "+who+". "+place.replace(/\.$/,"")+", "+act.replace(/\.$/,"")+". "+CAM[$("#bCam").value]+" No text, no logos. Sound: "+snd.replace(/\.$/,"")+".";
+  $("#bOut").textContent=out;$("#bCount").textContent=out.length.toLocaleString("fr-FR")+" caractères";return out;
+}
+for(const id of ["bLook","bChar","bTraits","bPlace","bAct","bCam","bSound","bDur"])$("#"+id).addEventListener("input",build);
+$("#bCopy").addEventListener("click",e=>copyText(build(),e.currentTarget));build();
+/* détecteur */
+const RISK=[[/between (his|her|the|their|my) legs/i,"« between the legs » : écris plutôt « crossover » ou « behind-the-back dribble »"],[/\bhang(s|ing)? (from|by)\b/i,"« hangs from » peut être lu comme une pendaison : écris « grabs the rim and swings »"],[/\b(naked|nude|undress\w*|topless|shirtless)\b/i,"vocabulaire de nudité : décris la tenue à la place"],[/\b(blood|bloody|gore|wound\w*|corpse)\b/i,"vocabulaire sanglant : reste sur l'impact, la poussière, les étincelles"],[/\b(kill\w*|murder\w*|stab\w*|shoot (him|her|them|people))\b/i,"violence sur une personne : décris l'action sans la cible"],[/\b(sexy|seductive|sensual|erotic)\b/i,"vocabulaire suggestif : retire-le"],[/\b(kid|child|teen\w*|boy|girl)\b/i,"personnage mineur : précise un adulte"],[/\bspread (his|her) legs\b/i,"posture ambiguë : décris la position autrement"]];
+const si=$("#scanIn"),so=$("#scanOut");
+si.addEventListener("input",()=>{const v=si.value;if(!v.trim()){so.className="rs";so.textContent="Rien à signaler pour l'instant.";return}
+  const hits=RISK.filter(r=>r[0].test(v)).map(r=>r[1]);
+  if(!hits.length){so.className="rs";so.textContent="Aucune expression à risque repérée. Si la génération est quand même refusée, isole : lance ta planche avec un prompt neutre, puis retire une expression à la fois.";}
+  else{so.className="rs ko";so.innerHTML=hits.length+" expression"+(hits.length>1?"s":"")+" à revoir :<ul>"+hits.map(h=>"<li>"+h+"</li>").join("")+"</ul>"}});
+/* choix du modèle */
+const NEED={hd:["m","le 1080p natif à 2,5 crédits la seconde"],long:["b","les deux vont de 4 à 30 s avec le son natif"],styles:["b","les deux tiennent le réaliste, la 3D et la 2D, comme dans mes tests"],"4k":["s","Seedance 2.5 monte en 4K, MAGI-2 s'arrête au 1080p"],refs:["s","Seedance accepte jusqu'à 30 images de référence, MAGI-2 en prend 10"],edit:["s","Seedance a des modes pour modifier ou prolonger une vidéo"]};
+function choose(){const on=$$("#needs button").filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.dataset.n);
+  const s=on.filter(n=>NEED[n][0]==="s");const name=s.length?"Seedance 2.5":"MAGI-2";
+  $("#vLogo").src=s.length?"media/brand/bytedance.svg":"media/brand/sandai_mark_ink.png";
+  const why=on.length?on.map(n=>NEED[n][1]).join(" ; "):"coche au moins un besoin";
+  $("#vName").textContent=name;$("#vWhy").textContent=(s.length?"Parce que ":"MAGI-2 suffit : ")+why+".";}
+$$("#needs button").forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));choose()}));choose();
+/* checklist */
+const KEY="cerega-magi2-check";let st=[];try{st=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
+const boxes=$$("#chk input"),prog=()=>{$("#chkP").style.width=(boxes.filter(b=>b.checked).length/boxes.length*100)+"%"};
+boxes.forEach((i,k)=>{i.checked=!!st[k];i.addEventListener("change",()=>{st[k]=i.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}prog()})});prog();
+}
+</script>
+</body></html>

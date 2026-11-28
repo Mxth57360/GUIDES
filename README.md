@@ -19,6 +19,8 @@ Les guides en ligne, hébergés gratuitement sur GitHub Pages, indépendamment d
    - guide Pub : `https://mxth57360.github.io/GUIDES/pub/` (pour ceux qui commentent PUB)
    - guide Fable : `https://mxth57360.github.io/GUIDES/fable/` (pour ceux qui commentent FABLE)
    - guide King : `https://mxth57360.github.io/GUIDES/king/` (pour ceux qui commentent KING)
+   - guide MAGI : `https://mxth57360.github.io/GUIDES/magi-2-hdbz30u7xr/` (pour ceux qui commentent MAGI)
+   - guide Prompt (ReaVideoBreakdown) : `https://mxth57360.github.io/GUIDES/rea-video-dgi0w83u5b/` (pour ceux qui commentent PROMPT)
 
 ## Ajouter un nouveau guide
 
@@ -38,6 +40,10 @@ Ouvre le fichier sur github.com, clique sur le crayon, modifie, puis **Commit ch
 ## Miniatures de lien
 
 Chaque guide a sa miniature 1200 × 630 (`og.jpg` dans son dossier), celle qui s'affiche quand on envoie le lien en DM, sur WhatsApp ou LinkedIn. Elles sont faites avec le modèle `_outils/miniature.html` (gros titre, sous-titre, pastille, image dans le téléphone, pose de Cerega). Demande à Claude d'en générer une pour chaque nouveau guide.
+
+## Guides dans la DA de Cerega (blanc, rouge, noir)
+
+Depuis les guides MAGI et Prompt, les guides des Reels de Cerega suivent sa DA : fond blanc à points, encre noire, rouge #e3000f, typos Big Shoulders Display, Geist, Geist Mono et Instrument Serif (hébergées dans `_assets/fonts/`). Ses poses cartoon Tex Avery sont dans `_assets/cerega_tex/` (WebP transparents). Le Skool y est en lien de base (`https://www.skool.com/formation-ia`). Les miniatures se font avec `_outils/miniature_cerega.html`.
 
 ## Règles pour les prochains guides
 

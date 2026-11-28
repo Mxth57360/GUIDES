@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Miniature de lien · DA Cerega</title>
+<!-- Modèle de miniature 1200 x 630 pour les guides de Cerega (DA blanc, rouge, noir).
+     Paramètres d'URL : t1 (gros titre), k (petit titre au-dessus), sub (sous-titre), tag (pastille rouge),
+     img (image dans le téléphone, chemin relatif à ce fichier), pose (pose de Cerega). -->
+<link rel="stylesheet" href="../_assets/fonts/cerega.css">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#fff;color:#0b0b0c;font-family:Geist,sans-serif;background-image:radial-gradient(rgba(11,11,12,.10) 1.6px,transparent 2.1px);background-size:26px 26px;position:relative}
+.band{position:absolute;left:0;right:0;bottom:0;height:16px;background:#e3000f}
+.l{position:absolute;left:64px;top:70px;width:640px}
+.k{font-family:"Instrument Serif",serif;font-style:italic;font-size:58px;line-height:1}
+.t{position:relative;font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase;font-size:200px;line-height:.82;margin-top:8px;white-space:nowrap}
+.t:before{content:attr(data-t);position:absolute;left:8px;top:8px;color:transparent;-webkit-text-stroke:3px #e3000f;z-index:-1}
+.s{font-family:"Geist Mono",monospace;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:24px;margin-top:22px}
+.tag{display:inline-flex;align-items:center;gap:12px;margin-top:30px;background:#0b0b0c;color:#fff;font-weight:800;font-size:26px;padding:14px 24px;border-radius:999px}
+.tag i{width:14px;height:14px;border-radius:50%;background:#e3000f}
+.who{position:absolute;left:64px;bottom:40px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:22px}
+.who img{width:52px;height:52px;border-radius:50%;border:3px solid #e3000f}
+.who span{font-family:"Geist Mono",monospace;font-weight:500;font-size:16px;letter-spacing:.12em;color:#5f5f68;text-transform:uppercase}
+.ph{position:absolute;right:120px;top:52px;width:280px;height:498px;border-radius:34px;background:#0b0b0c;padding:10px;transform:rotate(4deg);box-shadow:14px 14px 0 #e3000f,0 30px 60px -20px rgba(0,0,0,.4)}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block}
+.pose{position:absolute;right:14px;bottom:16px;height:430px;width:auto;filter:drop-shadow(0 18px 18px rgba(60,0,6,.3))}
+.burst{position:absolute;right:-40px;bottom:-30px;width:330px}
+</style></head><body>
+<svg class="burst" viewBox="0 0 200 200"><polygon points="100.0,0.0 114.4,27.4 138.3,7.6 141.1,38.5 170.7,29.3 161.5,58.9 192.4,61.7 172.6,85.6 200.0,100.0 172.6,114.4 192.4,138.3 161.5,141.1 170.7,170.7 141.1,161.5 138.3,192.4 114.4,172.6 100.0,200.0 85.6,172.6 61.7,192.4 58.9,161.5 29.3,170.7 38.5,141.1 7.6,138.3 27.4,114.4 0.0,100.0 27.4,85.6 7.6,61.7 38.5,58.9 29.3,29.3 58.9,38.5 61.7,7.6 85.6,27.4" fill="#e3000f" stroke="#0b0b0c" stroke-width="3"/></svg>
+<div class="l"><div class="k" id="k">Le guide</div><div class="t" id="t"></div><div class="s" id="s"></div><div class="tag"><i></i><span id="g"></span></div></div>
+<div class="who"><img src="../_assets/cerega_tex/avatar.jpg" alt=""><div>Cerega<br><span>Créateur IA · CKRÉ</span></div></div>
+<div class="ph"><img id="im" alt=""></div>
+<img class="pose" id="po" alt="">
+<div class="band"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const t=q.get("t1")||"MAGI-2";document.getElementById("t").textContent=t;document.getElementById("t").dataset.t=t;
+if(q.get("size"))document.getElementById("t").style.fontSize=q.get("size")+"px";
+document.getElementById("k").textContent=q.get("k")||"Le guide";
+document.getElementById("s").textContent=q.get("sub")||"";
+document.getElementById("g").textContent=q.get("tag")||"Guide complet";
+document.getElementById("im").src=q.get("img")||"";
+document.getElementById("po").src=q.get("pose")||"../_assets/cerega_tex/01_hero.webp";
+</script>
+</body></html>
